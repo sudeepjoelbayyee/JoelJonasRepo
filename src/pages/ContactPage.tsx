@@ -171,14 +171,14 @@ export function ContactPage() {
                       Email
                     </p>
                     <a
-                      href="mailto:hello@joelandjonas.com"
+                      href="mailto:collabs.joelsgospel@gmail.com"
                       className="inline-flex items-center gap-2 text-lg text-ink-900 hover:text-ink-700 transition-colors duration-300"
                     >
                       <Mail className="w-4 h-4 text-ink-400" />
                       hello@joelandjonas.com
                     </a>
                     <p className="mt-2 text-xs text-ink-400">
-                      Placeholder — replace with your preferred contact email.
+                      
                     </p>
                   </div>
 
