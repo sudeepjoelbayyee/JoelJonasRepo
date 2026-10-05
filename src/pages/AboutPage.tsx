@@ -41,7 +41,7 @@ export function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
             <Reveal>
               <FounderCard
-                name="Sudeep Joel"
+                name="Sudeeeeeeep Joel"
                 role="Creative & Production"
                 bio="Sudeep Joel leads the creative and production side of Joel & Jonas. His work centers on video editing, visual storytelling, and cinematic storytelling — crafting content that is both visually compelling and emotionally resonant. From creative development to content production, he brings a cinematic sensibility to digital media, ensuring every piece of content is built with intention and a strong visual identity."
                 imageUrl={sudeepJoelImage}
