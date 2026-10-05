@@ -6,7 +6,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ButtonLink } from '@/components/ui/Button';
 import { howWeWorkPrinciples } from '@/data/content';
 import sudeepJoelImage from './data/Images/sudeep_joel.jpg';
-import sushanthJonasImage from './data/Images/Sushanth Photo.jpg';
+import sushanthJonasImage from './data/Images/sushanth_jonas.jpg';
 
 export function AboutPage() {
   return (
