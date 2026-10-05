@@ -52,7 +52,7 @@ export function AboutPage() {
                 name="Sushanth Jonas"
                 role="Digital Strategy & Growth"
                 bio="Sushanth Jonas leads the digital strategy and growth side of Joel & Jonas. His work spans YouTube strategy, SEO, social media, audience development, analytics, and digital strategy. He brings a data-driven approach to content — using performance insights to guide creative decisions, optimize publishing, and build engaged audiences across platforms. His focus on content optimization and partnerships ensures that creative work reaches the right people effectively."
-                imageUrl="https://images.pexels.com/photos/40056493/pexels-photo-40056493.jpeg"
+                imageUrl="https://images.pexels.com/photos/40057108/pexels-photo-40057108.png"
                 imageAlt="Portrait representing Sushanth Jonas, digital strategy and growth lead"
                 skills={['YouTube Strategy', 'SEO', 'Social Media', 'Audience Development', 'Analytics', 'Digital Strategy', 'Content Optimization', 'Partnerships']}
               />
