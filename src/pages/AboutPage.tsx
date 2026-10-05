@@ -5,6 +5,8 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ButtonLink } from '@/components/ui/Button';
 import { howWeWorkPrinciples } from '@/data/content';
+import sudeepJoelImage from './data/Images/sudeep_joel.jpg';
+import sushanthJonasImage from './data/Images/Sushanth Photo.jpg';
 
 export function AboutPage() {
   return (
@@ -42,7 +44,7 @@ export function AboutPage() {
                 name="Sudeep Joel"
                 role="Creative & Production"
                 bio="Sudeep Joel leads the creative and production side of Joel & Jonas. His work centers on video editing, visual storytelling, and cinematic storytelling — crafting content that is both visually compelling and emotionally resonant. From creative development to content production, he brings a cinematic sensibility to digital media, ensuring every piece of content is built with intention and a strong visual identity."
-                imageUrl="https://images.pexels.com/photos/36687797/pexels-photo-36687797.jpeg?auto=compress&cs=tinysrgb&h=800&w=600"
+                imageUrl={sudeepJoelImage}
                 imageAlt="Portrait representing Sudeep Joel, creative and production lead"
                 skills={['Video Editing', 'Visual Storytelling', 'Cinematic Storytelling', 'Creative Development', 'Content Production']}
               />
@@ -52,7 +54,7 @@ export function AboutPage() {
                 name="Sushanth Jonas"
                 role="Digital Strategy & Growth"
                 bio="Sushanth Jonas leads the digital strategy and growth side of Joel & Jonas. His work spans YouTube strategy, SEO, social media, audience development, analytics, and digital strategy. He brings a data-driven approach to content — using performance insights to guide creative decisions, optimize publishing, and build engaged audiences across platforms. His focus on content optimization and partnerships ensures that creative work reaches the right people effectively."
-                imageUrl="https://images.pexels.com/photos/36687798/pexels-photo-36687798.jpeg?auto=compress&cs=tinysrgb&h=800&w=600"
+                imageUrl={sushanthJonasImage}
                 imageAlt="Portrait representing Sushanth Jonas, digital strategy and growth lead"
                 skills={['YouTube Strategy', 'SEO', 'Social Media', 'Audience Development', 'Analytics', 'Digital Strategy', 'Content Optimization', 'Partnerships']}
               />
