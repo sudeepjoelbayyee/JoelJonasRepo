@@ -1,0 +1,101 @@
+import { Link } from 'react-router-dom';
+import { Linkedin, Instagram, Youtube, ArrowUpRight } from 'lucide-react';
+
+const footerLinks = [
+  { label: 'Home', path: '/' },
+  { label: 'Capabilities', path: '/capabilities' },
+  { label: 'Work', path: '/work' },
+  { label: 'About', path: '/about' },
+  { label: 'How We Work', path: '/how-we-work' },
+  { label: 'Contact', path: '/contact' },
+];
+
+const socialLinks = [
+  { label: 'LinkedIn', href: '#', icon: Linkedin },
+  { label: 'Instagram', href: '#', icon: Instagram },
+  { label: 'YouTube', href: '#', icon: Youtube },
+];
+
+export function Footer() {
+  return (
+    <footer className="bg-ink-950 text-cream-50 grain">
+      <div className="max-w-8xl mx-auto px-6 lg:px-12 py-20 lg:py-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <Link to="/" className="font-display text-3xl lg:text-4xl tracking-tight">
+              JOEL <span className="text-ink-500 font-sans text-lg lg:text-xl align-middle">&</span> JONAS
+            </Link>
+            <p className="mt-4 text-xs font-mono uppercase tracking-[0.2em] text-ink-400">
+              Digital Media & Growth
+            </p>
+            <p className="mt-6 max-w-md text-ink-300 leading-relaxed text-base">
+              Independent digital media and growth team founded by Sudeep Joel & Sushanth Jonas.
+            </p>
+            <div className="mt-8 flex items-center gap-4">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  className="w-10 h-10 flex items-center justify-center border border-ink-700 hover:border-ink-500 hover:bg-ink-800 transition-all duration-300"
+                >
+                  <social.icon className="w-4 h-4 text-ink-300" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-3 lg:col-start-7">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-ink-500 mb-6">
+              Navigation
+            </p>
+            <ul className="space-y-3">
+              {footerLinks.map((link) => (
+                <li key={link.path}>
+                  <Link
+                    to={link.path}
+                    className="text-ink-200 hover:text-cream-50 transition-colors duration-300 link-underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-ink-500 mb-6">
+              Get in Touch
+            </p>
+            <a
+              href="mailto:hello@joelandjonas.com"
+              className="inline-flex items-center gap-1.5 text-ink-200 hover:text-cream-50 transition-colors duration-300"
+            >
+              hello@joelandjonas.com
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <p className="mt-4 text-sm text-ink-400">
+              Available for long-term partnerships worldwide.
+            </p>
+            <Link
+              to="/contact"
+              className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 border border-ink-700 text-cream-50 text-sm font-medium hover:bg-ink-800 transition-colors duration-300"
+            >
+              Start a Conversation
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-20 pt-8 border-t border-ink-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="text-xs text-ink-500">
+            © 2026 Joel & Jonas. All rights reserved.
+          </p>
+          <p className="text-xs text-ink-500 font-mono">
+            Creative Production · Digital Strategy · Audience Growth
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
