@@ -42,7 +42,7 @@ export function AboutPage() {
                 name="Sudeep Joel"
                 role="Creative & Production"
                 bio="Sudeep Joel leads the creative and production side of Joel & Jonas. His work centers on video editing, visual storytelling, and cinematic storytelling — crafting content that is both visually compelling and emotionally resonant. From creative development to content production, he brings a cinematic sensibility to digital media, ensuring every piece of content is built with intention and a strong visual identity."
-                imageUrl="https://drive.google.com/file/d/1bQRwgpRvgdkgh7pPTaSRTazE90rBjzqI/view?usp=sharing"
+                imageUrl="I:\JoelJonasRepo\IMG20250418204613.jpg"
                 imageAlt="Portrait representing Sudeep Joel, creative and production lead"
                 skills={['Video Editing', 'Visual Storytelling', 'Cinematic Storytelling', 'Creative Development', 'Content Production']}
               />
@@ -52,7 +52,7 @@ export function AboutPage() {
                 name="Sushanth Jonas"
                 role="Digital Strategy & Growth"
                 bio="Sushanth Jonas leads the digital strategy and growth side of Joel & Jonas. His work spans YouTube strategy, SEO, social media, audience development, analytics, and digital strategy. He brings a data-driven approach to content — using performance insights to guide creative decisions, optimize publishing, and build engaged audiences across platforms. His focus on content optimization and partnerships ensures that creative work reaches the right people effectively."
-                imageUrl="https://drive.google.com/file/d/1Y3gYg1Sr8-tQBG7M11gWTgQfuwcKdwAX/view?usp=sharing"
+                imageUrl="I:\JoelJonasRepo\Sushanth Photo.jpg"
                 imageAlt="Portrait representing Sushanth Jonas, digital strategy and growth lead"
                 skills={['YouTube Strategy', 'SEO', 'Social Media', 'Audience Development', 'Analytics', 'Digital Strategy', 'Content Optimization', 'Partnerships']}
               />
