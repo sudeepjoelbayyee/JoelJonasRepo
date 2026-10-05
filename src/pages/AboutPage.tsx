@@ -5,8 +5,8 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ButtonLink } from '@/components/ui/Button';
 import { howWeWorkPrinciples } from '@/data/content';
-import sudeepJoelImage from '.\data\Images\sudeep_joel.jpg';
-import sushanthJonasImage from '.\data\Images\sushanth_jonas.jpg';
+import sudeepJoelImage from 'Images/sudeep_joel.jpg';
+import sushanthJonasImage from 'Images/sushanth_jonas.jpg';
 
 export function AboutPage() {
   return (
