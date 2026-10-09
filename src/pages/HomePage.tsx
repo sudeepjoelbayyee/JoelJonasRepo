@@ -202,15 +202,22 @@ function CapabilitiesSection() {
   );
 }
 
+
 function Differentiator() {
   return (
     <section className="py-24 lg:py-40 bg-cream-50">
       <div className="max-w-8xl mx-auto px-6 lg:px-12">
         <Reveal>
           <div className="text-center">
-            <Eyebrow className="justify-center">Differentiator</Eyebrow>
+            <Eyebrow className="justify-center">
+              Differentiator
+            </Eyebrow>
+
             <h2 className="mt-6 text-display-lg font-display text-ink-900 text-balance">
-              One team. <span className="italic text-ink-500">Two disciplines.</span>
+              One team.{' '}
+              <span className="italic text-ink-500">
+                Two disciplines.
+              </span>
             </h2>
           </div>
         </Reveal>
@@ -218,39 +225,67 @@ function Differentiator() {
         <div className="mt-20 lg:mt-32 grid grid-cols-1 lg:grid-cols-2 gap-px bg-ink-100 relative">
           <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-ink-200 -translate-x-1/2 z-10" />
 
+          {/* Sudeep Joel */}
           <Reveal>
-            <div className="bg-cream-50 p-10 lg:p-16">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400">
-                Left
-              </span>
-              <h3 className="mt-6 font-display text-3xl lg:text-4xl text-ink-900">
-                Sudeep Joel
-              </h3>
-              <p className="mt-2 text-sm font-mono uppercase tracking-[0.15em] text-ink-400">
-                Creative & Production
-              </p>
-              <p className="mt-8 text-lg text-ink-500 leading-relaxed">
-                Joel leads the creative side — video editing, visual storytelling, cinematic
-                treatment, creative development and content production.
-              </p>
+            <div className="group bg-cream-50 h-full">
+              <div className="relative aspect-[4/5] bg-ink-100 overflow-hidden">
+                <img
+                  src="https://images.pexels.com/photos/40056494/pexels-photo-40056494.jpeg"
+                  alt="Portrait representing Sudeep Joel, Creative and Production Lead"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              </div>
+
+              <div className="p-10 lg:p-16">
+                <h3 className="font-display text-3xl lg:text-4xl text-ink-900">
+                  Sudeep Joel
+                </h3>
+
+                <p className="mt-2 text-sm font-mono uppercase tracking-[0.15em] text-ink-400">
+                  Creative &amp; Production
+                </p>
+
+                <p className="mt-8 text-lg text-ink-500 leading-relaxed">
+                  Joel leads the creative side — video editing, visual
+                  storytelling, cinematic treatment, creative development
+                  and content production.
+                </p>
+              </div>
             </div>
           </Reveal>
 
+          {/* Sushanth Jonas */}
           <Reveal delay={1}>
-            <div className="bg-cream-50 p-10 lg:p-16">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400">
-                Right
-              </span>
-              <h3 className="mt-6 font-display text-3xl lg:text-4xl text-ink-900">
-                Sushanth Jonas
-              </h3>
-              <p className="mt-2 text-sm font-mono uppercase tracking-[0.15em] text-ink-400">
-                Digital Strategy & Growth
-              </p>
-              <p className="mt-8 text-lg text-ink-500 leading-relaxed">
-                Sushanth leads the strategic and digital side — YouTube, SEO, social media,
-                analytics, audience development and digital growth.
-              </p>
+            <div className="group bg-cream-50 h-full">
+              <div className="relative aspect-[4/5] bg-ink-100 overflow-hidden">
+                <img
+                  src="https://images.pexels.com/photos/40057108/pexels-photo-40057108.png"
+                  alt="Portrait representing Sushanth Jonas, Digital Strategy and Growth Lead"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              </div>
+
+              <div className="p-10 lg:p-16">
+                <h3 className="font-display text-3xl lg:text-4xl text-ink-900">
+                  Sushanth Jonas
+                </h3>
+
+                <p className="mt-2 text-sm font-mono uppercase tracking-[0.15em] text-ink-400">
+                  Digital Strategy &amp; Growth
+                </p>
+
+                <p className="mt-8 text-lg text-ink-500 leading-relaxed">
+                  Sushanth leads the strategic and digital side — YouTube,
+                  SEO, social media, analytics, audience development and
+                  digital growth.
+                </p>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -258,8 +293,9 @@ function Differentiator() {
         <Reveal delay={2}>
           <div className="mt-16 lg:mt-24 text-center max-w-3xl mx-auto">
             <p className="text-xl lg:text-2xl font-display text-ink-700 leading-relaxed text-balance">
-              Together, they connect creative execution with digital strategy, allowing content to
-              move from idea to execution to measurement without fragmented ownership.
+              Together, they connect creative execution with digital strategy,
+              allowing content to move from idea to execution to measurement
+              without fragmented ownership.
             </p>
           </div>
         </Reveal>
@@ -267,6 +303,7 @@ function Differentiator() {
     </section>
   );
 }
+
 
 function JgiPreview() {
   const highlights = [
@@ -444,40 +481,52 @@ function Industries() {
   );
 }
 
+
 function FinalCta() {
   return (
     <section className="py-24 lg:py-40 bg-ink-950 text-cream-50 grain">
       <div className="max-w-8xl mx-auto px-6 lg:px-12">
         <Reveal>
           <div className="text-center">
-            <Eyebrow dark className="justify-center">Let's Talk</Eyebrow>
+            <Eyebrow dark className="justify-center">
+              Let's Talk
+            </Eyebrow>
+
             <h2 className="mt-8 text-display-xl font-display text-cream-50 text-balance max-w-4xl mx-auto">
               Let's build something{' '}
-              <span className="italic text-ink-400">meaningful.</span>
+              <span className="italic text-ink-400">
+                meaningful.
+              </span>
             </h2>
           </div>
         </Reveal>
 
         <Reveal delay={1}>
           <p className="mt-8 text-lg lg:text-xl text-ink-300 leading-relaxed max-w-2xl mx-auto text-center">
-            Whether you are looking for a long-term digital media partner, creative support,
-            YouTube growth, social strategy or a specialized external team, we'd love to hear what
-            you're building.
+            Whether you are looking for a long-term digital media partner,
+            creative support, YouTube growth, social strategy or a specialized
+            external team, we'd love to hear what you're building.
           </p>
         </Reveal>
 
         <Reveal delay={2}>
-          <div className="mt-12 flex justify-center">
-            <Link
-              to="/contact"
+          <div className="mt-12 flex flex-col items-center gap-5">
+            <a
+              href="mailto:collabs.joelsgospel@gmail.com"
               className="group inline-flex items-center gap-3 px-8 py-4 bg-cream-50 text-ink-950 text-sm font-medium tracking-wide hover:bg-cream-100 transition-colors duration-300"
             >
-              Start a Conversation
+              collabs.joelsgospel@gmail.com
+
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
+            </a>
+
+            <p className="text-sm text-ink-400">
+              For collaborations and business enquiries.
+            </p>
           </div>
         </Reveal>
       </div>
     </section>
   );
 }
+
