@@ -68,10 +68,10 @@ export function Footer() {
               Get in Touch
             </p>
             <a
-              href="mailto:hello@joelandjonas.com"
+              href="mailto:collabs.joelsgospel@gmail.com"
               className="inline-flex items-center gap-1.5 text-ink-200 hover:text-cream-50 transition-colors duration-300"
             >
-              hello@joelandjonas.com
+              collabs.joelsgospel@gmail.com
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <p className="mt-4 text-sm text-ink-400">

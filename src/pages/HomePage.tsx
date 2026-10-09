@@ -481,52 +481,40 @@ function Industries() {
   );
 }
 
-
 function FinalCta() {
   return (
     <section className="py-24 lg:py-40 bg-ink-950 text-cream-50 grain">
       <div className="max-w-8xl mx-auto px-6 lg:px-12">
         <Reveal>
           <div className="text-center">
-            <Eyebrow dark className="justify-center">
-              Let's Talk
-            </Eyebrow>
-
+            <Eyebrow dark className="justify-center">Let's Talk</Eyebrow>
             <h2 className="mt-8 text-display-xl font-display text-cream-50 text-balance max-w-4xl mx-auto">
               Let's build something{' '}
-              <span className="italic text-ink-400">
-                meaningful.
-              </span>
+              <span className="italic text-ink-400">meaningful.</span>
             </h2>
           </div>
         </Reveal>
 
         <Reveal delay={1}>
           <p className="mt-8 text-lg lg:text-xl text-ink-300 leading-relaxed max-w-2xl mx-auto text-center">
-            Whether you are looking for a long-term digital media partner,
-            creative support, YouTube growth, social strategy or a specialized
-            external team, we'd love to hear what you're building.
+            Whether you are looking for a long-term digital media partner, creative support,
+            YouTube growth, social strategy or a specialized external team, we'd love to hear what
+            you're building.
           </p>
         </Reveal>
 
         <Reveal delay={2}>
-          <div className="mt-12 flex flex-col items-center gap-5">
-            <a
-              href="mailto:collabs.joelsgospel@gmail.com"
+          <div className="mt-12 flex justify-center">
+            <Link
+              to="/contact"
               className="group inline-flex items-center gap-3 px-8 py-4 bg-cream-50 text-ink-950 text-sm font-medium tracking-wide hover:bg-cream-100 transition-colors duration-300"
             >
-              collabs.joelsgospel@gmail.com
-
+              Start a Conversation
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-
-            <p className="text-sm text-ink-400">
-              For collaborations and business enquiries.
-            </p>
+            </Link>
           </div>
         </Reveal>
       </div>
     </section>
   );
 }
-
