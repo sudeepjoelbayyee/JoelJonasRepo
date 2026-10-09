@@ -14,7 +14,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-  const isJgiCaseStudy = location.pathname === '/work/jgi';
+  const isJgiCaseStudy = location.pathname.startsWith('/work/jgi');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -62,22 +62,28 @@ className={`font-display text-xl md:text-2xl tracking-tight transition-opacity d
             JOEL <span className={isJgiCaseStudy ? 'text-ink-300 font-sans text-sm md:text-base align-middle' : 'text-ink-400 font-sans text-sm md:text-base align-middle'}>&</span> JONAS
           </Link>
 
-          <div className="hidden lg:flex items-center gap-10">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.path}
-                to={link.path}
-                end={link.path === '/'}
-                className={({ isActive }) =>
-                  `text-sm font-medium tracking-wide transition-colors duration-300 link-underline ${
-                    isActive ? 'text-ink-900' : 'text-ink-500 hover:text-ink-900'
-                  }`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
-          </div>
+          
+<div className="hidden lg:flex items-center gap-10">
+  {navLinks.map((link) => (
+    <NavLink
+      key={link.path}
+      to={link.path === '/work' ? '/work/jgi' : link.path}
+      end={link.path === '/'}
+      className={({ isActive }) =>
+        `text-sm font-medium tracking-wide transition-colors duration-300 link-underline ${
+          isJgiCaseStudy
+            ? 'text-white hover:text-white'
+            : isActive
+              ? 'text-ink-900'
+              : 'text-ink-500 hover:text-ink-900'
+        }`
+      }
+    >
+      {link.label === 'Work' ? "Joel's Gospel Inspirations" : link.label}
+    </NavLink>
+  ))}
+</div>
+
 
           <div className="hidden lg:flex items-center">
             <Link
