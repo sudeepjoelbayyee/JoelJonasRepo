@@ -113,28 +113,35 @@ export function JgiCaseStudyPage() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-ink-950">
-        <div className="max-w-8xl mx-auto px-6 lg:px-12">
-          <Reveal>
-            <div className="relative aspect-[16/9] bg-ink-800 overflow-hidden grain">
-              <img
-                src="https://images.pexels.com/photos/11063289/pexels-photo-11063289.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
-                alt="Video editing workspace representing JGI content production"
-                className="w-full h-full object-cover opacity-50"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400">
-                    Channel Screenshot Placeholder
-                  </p>
-                  <p className="mt-2 text-sm text-ink-500">Replace with real JGI channel image</p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
+      
+<section className="py-16 lg:py-24 bg-ink-950">
+  <div className="max-w-8xl mx-auto px-6 lg:px-12">
+    <Reveal>
+      <div className="relative aspect-[16/9] bg-ink-800 overflow-hidden grain">
+        <img
+          src="https://images.pexels.com/photos/11063289/pexels-photo-11063289.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
+          alt="Video editing workspace representing JGI content production"
+          className="w-full h-full object-cover opacity-50"
+          loading="lazy"
+        />
+
+        {/* Gradient overlay matching the Home page */}
+        <div className="absolute inset-0 bg-gradient-to-b from-ink-950 via-ink-950/40 to-ink-950" />
+
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="text-center">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400">
+              Channel Screenshot Placeholder
+            </p>
+            <p className="mt-2 text-sm text-ink-500">
+              Replace with real JGI channel image
+            </p>
+          </div>
         </div>
-      </section>
+      </div>
+    </Reveal>
+  </div>
+</section>
 
       <section className="py-24 lg:py-40 bg-cream-50">
         <div className="max-w-8xl mx-auto px-6 lg:px-12">
