@@ -88,7 +88,7 @@ export function JgiCaseStudyPage() {
   <div className="absolute inset-0 bg-gradient-to-b from-ink-950/50 via-ink-950/70 to-ink-950" />
 
   {/* Smooth transition from dark to cream */}
-  <div className="absolute inset-x-0 bottom-0 h-64 lg:h-96 bg-gradient-to-b from-transparent via-cream-50/70 to-cream-50" />
+  <div className="absolute inset-x-0 bottom-0 h-56 lg:h-72 bg-gradient-to-b from-transparent via-cream-50/70 to-cream-50" />
 </div>
 
 
