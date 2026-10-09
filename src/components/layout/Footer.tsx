@@ -1,14 +1,16 @@
 import { Link } from 'react-router-dom';
 import { Linkedin, Instagram, Youtube, ArrowUpRight } from 'lucide-react';
 
+
 const footerLinks = [
   { label: 'Home', path: '/' },
   { label: 'Capabilities', path: '/capabilities' },
-  { label: 'Work', path: '/work' },
+  { label: "Joel's Gospel Inspirations", path: '/work/jgi' },
   { label: 'About', path: '/about' },
   { label: 'How We Work', path: '/how-we-work' },
   { label: 'Contact', path: '/contact' },
 ];
+
 
 const socialLinks = [
   { label: 'LinkedIn', href: '#', icon: Linkedin },

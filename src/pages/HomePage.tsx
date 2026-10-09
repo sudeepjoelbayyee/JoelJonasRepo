@@ -73,10 +73,10 @@ function Hero() {
           </Reveal>
 
           <Reveal delay={3} className="lg:col-span-6 flex flex-col sm:flex-row gap-3 lg:justify-end">
-            <ButtonLink to="/work" variant="primary">
-              View Our Work
-              <ArrowRight className="w-4 h-4" />
-            </ButtonLink>
+           <ButtonLink to="/work/jgi" variant="primary">
+  View Joel's Gospel Inspirations
+  <ArrowRight className="w-4 h-4" />
+</ButtonLink>
             <ButtonLink to="/contact" variant="outline">
               Start a Conversation
               <ArrowUpRight className="w-4 h-4" />
