@@ -14,7 +14,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-  const isJgiCaseStudy = location.pathname.startsWith('/work/jgi');
+  const isDarkHeader =
+  location.pathname.startsWith('/work/jgi') ||
+  location.pathname.startsWith('/capabilities');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -39,7 +41,7 @@ export function Navbar() {
       <header
         
 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-smooth ${
-  isJgiCaseStudy
+  isDarkHeader
     ? scrolled
       ? 'bg-ink-950/90 backdrop-blur-xl border-b border-ink-700'
       : 'bg-transparent'
@@ -54,12 +56,12 @@ className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-smo
             to="/"
             
 className={`font-display text-xl md:text-2xl tracking-tight transition-opacity duration-300 hover:opacity-70 ${
-  isJgiCaseStudy ? 'text-cream-50' : 'text-ink-900'
+  isDarkHeader ? 'text-cream-50' : 'text-ink-900'
 }`}
 
             aria-label="Joel & Jonas home"
           >
-            JOEL <span className={isJgiCaseStudy ? 'text-ink-300 font-sans text-sm md:text-base align-middle' : 'text-ink-400 font-sans text-sm md:text-base align-middle'}>&</span> JONAS
+            JOEL <span className={isDarkHeader ? 'text-ink-300 font-sans text-sm md:text-base align-middle' : 'text-ink-400 font-sans text-sm md:text-base align-middle'}>&</span> JONAS
           </Link>
 
           
@@ -71,7 +73,7 @@ className={`font-display text-xl md:text-2xl tracking-tight transition-opacity d
       end={link.path === '/'}
       className={({ isActive }) =>
         `text-sm font-medium tracking-wide transition-colors duration-300 link-underline ${
-          isJgiCaseStudy
+          isDarkHeader
             ? 'text-white hover:text-white'
             : isActive
               ? 'text-ink-900'
