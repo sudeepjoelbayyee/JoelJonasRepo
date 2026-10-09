@@ -74,18 +74,23 @@ export function JgiCaseStudyPage() {
       />
       
 <section className="relative min-h-screen pt-40 lg:pt-52 pb-16 lg:pb-24 bg-ink-950 text-cream-50 grain overflow-hidden">
-  {/* Full-screen background image */}
-  <div className="absolute inset-0 overflow-hidden pointer-events-none">
-    <img
-      src="https://images.pexels.com/photos/11063289/pexels-photo-11063289.jpeg?auto=compress&cs=tinysrgb&h=1200&w=1920"
-      alt="Video editing workspace representing JGI content production"
-      className="w-full h-full object-cover opacity-50"
-      loading="eager"
-    />
+  
+{/* Full-screen background image */}
+<div className="absolute inset-0 overflow-hidden pointer-events-none">
+  <img
+    src="https://images.pexels.com/photos/11063289/pexels-photo-11063289.jpeg?auto=compress&cs=tinysrgb&h=1200&w=1920"
+    alt="Video editing workspace representing JGI content production"
+    className="w-full h-full object-cover opacity-50"
+    loading="eager"
+  />
 
-    {/* Dark gradient matching the website's cinematic style */}
-    <div className="absolute inset-0 bg-gradient-to-b from-ink-950/50 via-ink-950/70 to-ink-950" />
-  </div>
+  {/* Dark gradient over the image */}
+  <div className="absolute inset-0 bg-gradient-to-b from-ink-950/50 via-ink-950/70 to-ink-950" />
+
+  {/* Smooth transition from dark to cream */}
+  <div className="absolute inset-x-0 bottom-0 h-64 lg:h-96 bg-gradient-to-b from-transparent via-cream-50/70 to-cream-50" />
+</div>
+
 
   {/* Hero content */}
   <div className="relative z-10 max-w-8xl mx-auto px-6 lg:px-12">
