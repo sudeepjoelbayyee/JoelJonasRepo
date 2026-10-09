@@ -14,6 +14,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const isJgiCaseStudy = location.pathname === '/work/jgi';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -36,19 +37,29 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-smooth ${
-          scrolled
-            ? 'bg-cream-50/90 backdrop-blur-xl border-b border-ink-100'
-            : 'bg-transparent'
-        }`}
+        
+className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-smooth ${
+  isJgiCaseStudy
+    ? scrolled
+      ? 'bg-ink-950/90 backdrop-blur-xl border-b border-ink-700'
+      : 'bg-transparent'
+    : scrolled
+      ? 'bg-cream-50/90 backdrop-blur-xl border-b border-ink-100'
+      : 'bg-transparent'
+}`}
+
       >
         <nav className="max-w-8xl mx-auto px-6 lg:px-12 h-16 md:h-20 flex items-center justify-between">
           <Link
             to="/"
-            className="font-display text-xl md:text-2xl tracking-tight text-ink-900 transition-opacity duration-300 hover:opacity-70"
+            
+className={`font-display text-xl md:text-2xl tracking-tight transition-opacity duration-300 hover:opacity-70 ${
+  isJgiCaseStudy ? 'text-cream-50' : 'text-ink-900'
+}`}
+
             aria-label="Joel & Jonas home"
           >
-            JOEL <span className="text-ink-400 font-sans text-sm md:text-base align-middle">&</span> JONAS
+            JOEL <span className={isJgiCaseStudy ? 'text-ink-300 font-sans text-sm md:text-base align-middle' : 'text-ink-400 font-sans text-sm md:text-base align-middle'}>&</span> JONAS
           </Link>
 
           <div className="hidden lg:flex items-center gap-10">
