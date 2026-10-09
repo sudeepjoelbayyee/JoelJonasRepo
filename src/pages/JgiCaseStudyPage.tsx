@@ -75,13 +75,15 @@ export function JgiCaseStudyPage() {
       <section className="pt-40 lg:pt-52 pb-16 lg:pb-24 bg-ink-950 text-cream-50 grain">
         <div className="max-w-8xl mx-auto px-6 lg:px-12">
           <Reveal>
-            <Link
-              to="/work"
-              className="inline-flex items-center gap-2 text-sm text-ink-400 hover:text-cream-50 transition-colors duration-300"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Work
-            </Link>
+            
+<Link
+  to="/"
+  className="inline-flex items-center gap-2 text-sm text-ink-400 hover:text-cream-50 transition-colors duration-300"
+>
+  <ArrowLeft className="w-4 h-4" />
+  Back to Home
+</Link>
+
           </Reveal>
           <Reveal delay={1}>
             <Eyebrow dark className="mt-8">Case Study</Eyebrow>
