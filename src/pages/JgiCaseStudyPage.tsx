@@ -4,6 +4,8 @@ import { Seo } from '@/components/Seo';
 import { Reveal } from '@/components/ui/Reveal';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { ButtonLink } from '@/components/ui/Button';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowUpRight, Image as ImageIcon } from 'lucide-react';
 
 const sections = [
   {
@@ -140,76 +142,258 @@ export function JgiCaseStudyPage() {
 
 
 
-      <section className="py-24 lg:py-40 bg-cream-50">
-        <div className="max-w-8xl mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            <div className="lg:col-span-4">
-              <Reveal>
-                <div className="lg:sticky lg:top-28">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400 mb-6">
-                    Contents
-                  </p>
-                  <ul className="space-y-3">
-                    {sections.map((s, i) => (
-                      <li key={s.title}>
-                        <a
-                          href={`#section-${i}`}
-                          className="text-sm text-ink-500 hover:text-ink-900 transition-colors duration-300"
-                        >
-                          <span className="text-ink-300 mr-3 font-mono">
-                            {String(i + 1).padStart(2, '0')}
-                          </span>
-                          {s.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            </div>
+      
+<section className="py-24 lg:py-32 bg-cream-50">
+  <div className="max-w-8xl mx-auto px-6 lg:px-12">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
 
-            <div className="lg:col-span-8 space-y-20 lg:space-y-28">
-              {sections.map((section, i) => (
-                <Reveal key={section.title}>
-                  <div id={`section-${i}`} className="scroll-mt-28">
-                    <div className="flex items-center gap-4 mb-6">
-                      <span className="font-mono text-sm text-ink-300">
+      {/* Left: Case study navigation */}
+      <aside className="lg:col-span-3">
+        <Reveal>
+          <div className="lg:sticky lg:top-28">
+            <Eyebrow>Inside the build</Eyebrow>
+
+            <h2 className="mt-5 font-display text-2xl lg:text-3xl text-ink-900 leading-tight">
+              Behind the platform.
+            </h2>
+
+            <p className="mt-4 text-sm text-ink-500 leading-relaxed">
+              The creative process, strategy and decisions behind
+              Joel's Gospel Inspirations.
+            </p>
+
+            <div className="mt-8 pt-6 border-t border-ink-200">
+              <p className="text-xs font-mono uppercase tracking-[0.15em] text-ink-400 mb-5">
+                Contents
+              </p>
+
+              <ul className="space-y-4">
+                {sections.map((s, i) => (
+                  <li key={s.title}>
+                    <a
+                      href={`#section-${i}`}
+                      className="group flex items-start gap-3 text-sm text-ink-500 hover:text-ink-900 transition-colors duration-300"
+                    >
+                      <span className="font-mono text-xs text-ink-300 group-hover:text-ink-900 transition-colors duration-300 pt-0.5">
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                      <span className="w-10 h-px bg-ink-200" />
-                    </div>
-                    <h2 className="font-display text-display-sm text-ink-900 mb-6">
-                      {section.title}
-                    </h2>
-                    <p className="text-lg text-ink-500 leading-relaxed">{section.body}</p>
-                  </div>
-                </Reveal>
-              ))}
 
-              <Reveal>
-                <div className="pt-12 border-t border-ink-100">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400 mb-8">
-                    Visual Assets
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {visualPlaceholders.map((v) => (
-                      <div
-                        key={v.label}
-                        className={`${v.aspect} bg-cream-100 border border-ink-100 flex items-center justify-center p-4 text-center`}
-                      >
-                        <div>
-                          <p className="text-sm font-medium text-ink-400">{v.label}</p>
-                          <p className="mt-1 text-xs text-ink-300">Placeholder</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
+                      <span>{s.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
+        </Reveal>
+      </aside>
+
+      {/* Right: Editorial case study */}
+      <main className="lg:col-span-9">
+
+        {/* Featured overview */}
+        <Reveal>
+          <article
+            id="section-0"
+            className="scroll-mt-28 pb-12 lg:pb-16 border-b border-ink-200"
+          >
+            <div className="flex items-center gap-4 mb-8">
+              <span className="font-mono text-sm text-ink-400">01</span>
+              <span className="w-12 h-px bg-ink-300" />
+              <span className="font-mono text-xs uppercase tracking-[0.15em] text-ink-400">
+                The platform
+              </span>
+            </div>
+
+            <h2 className="font-display text-display-md lg:text-display-lg text-ink-900 leading-tight max-w-3xl">
+              A creative project that grew into a{' '}
+              <span className="italic text-ink-500">
+                digital media platform.
+              </span>
+            </h2>
+
+            <p className="mt-8 text-lg lg:text-xl text-ink-500 leading-relaxed max-w-3xl">
+              {sections[0].body}
+            </p>
+
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-px bg-ink-200 border border-ink-200">
+              <div className="bg-cream-100 p-6 lg:p-7">
+                <p className="font-display text-3xl lg:text-4xl text-ink-900">
+                  380K+
+                </p>
+                <p className="mt-2 text-xs uppercase tracking-wider text-ink-500">
+                  YouTube subscribers
+                </p>
+              </div>
+
+              <div className="bg-cream-100 p-6 lg:p-7">
+                <p className="font-display text-2xl lg:text-3xl text-ink-900">
+                  Global
+                </p>
+                <p className="mt-2 text-xs uppercase tracking-wider text-ink-500">
+                  Audience
+                </p>
+              </div>
+
+              <div className="bg-cream-100 p-6 lg:p-7">
+                <p className="font-display text-2xl lg:text-3xl text-ink-900">
+                  Two
+                </p>
+                <p className="mt-2 text-xs uppercase tracking-wider text-ink-500">
+                  Integrated disciplines
+                </p>
+              </div>
+            </div>
+          </article>
+        </Reveal>
+
+        {/* Remaining case study sections */}
+        <div>
+          {sections.slice(1).map((section, i) => {
+            const number = i + 2;
+
+            return (
+              <Reveal key={section.title}>
+                <article
+                  id={`section-${number - 1}`}
+                  className="scroll-mt-28 py-10 lg:py-12 border-b border-ink-200 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10"
+                >
+                  <div className="md:col-span-4">
+                    <p className="font-mono text-sm text-ink-300">
+                      {String(number).padStart(2, '0')}
+                    </p>
+
+                    <h2 className="mt-3 font-display text-2xl lg:text-3xl text-ink-900 leading-snug">
+                      {section.title}
+                    </h2>
+                  </div>
+
+                  <div className="md:col-span-8">
+                    <p className="text-base lg:text-lg text-ink-500 leading-relaxed">
+                      {section.body}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
-      </section>
+        
+{/* Visual Assets Gallery */}
+<Reveal>
+  <div className="mt-20 lg:mt-28 pt-12 lg:pt-16 border-t border-ink-200">
+    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-14">
+      <div>
+        <Eyebrow>Selected Assets</Eyebrow>
+
+        <h2 className="mt-5 font-display text-display-md text-ink-900 leading-tight">
+          The work behind{' '}
+          <span className="italic text-ink-500">the platform.</span>
+        </h2>
+
+        <p className="mt-4 text-base text-ink-500 leading-relaxed max-w-xl">
+          A closer look at the content, publishing systems and audience
+          insights behind Joel's Gospel Inspirations.
+        </p>
+      </div>
+
+      <p className="font-mono text-xs uppercase tracking-[0.15em] text-ink-400 shrink-0">
+        06 Visual Categories
+      </p>
+    </div>
+  </div>
+</Reveal>
+
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+  {visualPlaceholders.map((v, i) => (
+    <Reveal key={v.label} delay={((i % 3) + 1) as 1 | 2 | 3}>
+      <div className="group h-full">
+        {/* Visual placeholder frame */}
+        <div
+          className={`${v.aspect} relative overflow-hidden border border-ink-200 bg-cream-100`}
+        >
+          {/* Subtle editorial background */}
+          <div className="absolute inset-0 bg-gradient-to-br from-white via-cream-100 to-ink-100/70" />
+
+          {/* Decorative composition */}
+          <div className="absolute inset-0 p-5 sm:p-6">
+            <div className="h-full w-full border border-ink-200/70 relative flex items-center justify-center overflow-hidden">
+              <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full border border-ink-200/70" />
+              <div className="absolute -bottom-12 -left-10 w-36 h-36 rounded-full border border-ink-200/70" />
+
+              <div className="relative flex flex-col items-center text-center px-4">
+                <div className="w-12 h-12 flex items-center justify-center border border-ink-200 bg-cream-50/80">
+                  <ImageIcon className="w-5 h-5 text-ink-400" />
+                </div>
+
+                <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-400">
+                  Asset {String(i + 1).padStart(2, '0')}
+                </p>
+
+                <p className="mt-2 font-display text-lg sm:text-xl text-ink-700">
+                  {v.label}
+                </p>
+
+                <span className="mt-3 h-px w-8 bg-ink-300" />
+
+                <p className="mt-3 text-xs text-ink-400">
+                  Project visual
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Hover treatment */}
+          <div className="absolute inset-0 ring-1 ring-inset ring-ink-900/0 group-hover:ring-ink-900/10 transition-all duration-500" />
+        </div>
+
+        {/* Caption beneath each visual */}
+        <div className="mt-4 flex items-start justify-between gap-4">
+          <div>
+            <h3 className="text-sm font-medium text-ink-900">
+              {v.label}
+            </h3>
+            <p className="mt-1 text-xs text-ink-400">
+              Joel's Gospel Inspirations
+            </p>
+          </div>
+
+          <span className="font-mono text-xs text-ink-300 pt-0.5">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+        </div>
+      </div>
+    </Reveal>
+  ))}
+</div>
+
+
+        {/* Closing statement */}
+        <Reveal>
+          <div className="mt-12 lg:mt-16 p-8 lg:p-12 bg-ink-950 text-cream-50 grain">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400">
+              The takeaway
+            </p>
+
+            <p className="mt-5 font-display text-2xl lg:text-4xl leading-snug text-balance">
+              Great content needs both{' '}
+              <span className="italic text-ink-400">
+                creative execution
+              </span>{' '}
+              and strategic distribution.
+            </p>
+
+            <p className="mt-5 text-sm lg:text-base text-ink-300 leading-relaxed max-w-2xl">
+              This is the principle behind Joel & Jonas: connecting
+              storytelling, production and digital growth within one team.
+            </p>
+          </div>
+        </Reveal>
+
+      </main>
+    </div>
+  </div>
+</section>
 
       <section className="py-24 lg:py-40 bg-cream-100 border-t border-ink-100">
         <div className="max-w-8xl mx-auto px-6 lg:px-12">
