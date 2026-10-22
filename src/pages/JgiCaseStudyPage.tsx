@@ -59,12 +59,10 @@ const sections = [
 ];
 
 const visualPlaceholders = [
-  { label: 'Channel Screenshot', aspect: 'aspect-[16/9]' },
-  { label: 'YouTube Analytics', aspect: 'aspect-[16/9]' },
+  { label: 'Channel Screenshot', aspect: 'aspect-[4/3]' },
+  { label: 'YouTube Analytics', aspect: 'aspect-[4/3]' },
   { label: 'Content Examples', aspect: 'aspect-[4/3]' },
-  { label: 'Community Posts', aspect: 'aspect-[4/5]' },
-  { label: 'Social Platforms', aspect: 'aspect-[4/3]' },
-  { label: 'Audience Geography', aspect: 'aspect-[16/9]' },
+  { label: 'Audience Geography', aspect: 'aspect-[4/3]' },
 ];
 
 export function JgiCaseStudyPage() {
@@ -72,7 +70,7 @@ export function JgiCaseStudyPage() {
     <>
       <Seo
         title="Joel's Gospel Inspirations — Case Study | Joel & Jonas"
-        description="Building and operating a 380K+ subscriber digital media platform. A detailed case study by the founders of Joel & Jonas."
+        description="Building and operating a 400K+ subscriber digital media platform. A detailed case study by the founders of Joel & Jonas."
       />
       
 <section className="relative min-h-screen pt-40 lg:pt-52 pb-16 lg:pb-24 bg-ink-950 text-cream-50 grain overflow-hidden">
@@ -121,7 +119,7 @@ export function JgiCaseStudyPage() {
 
     <Reveal delay={3}>
       <p className="mt-6 text-lg lg:text-xl text-ink-300 leading-relaxed max-w-3xl">
-        Building and operating a 380K+ subscriber digital media platform.
+        Building and operating a 400K+ subscriber digital media platform.
       </p>
     </Reveal>
 
@@ -298,13 +296,13 @@ export function JgiCaseStudyPage() {
       </div>
 
       <p className="font-mono text-xs uppercase tracking-[0.15em] text-ink-400 shrink-0">
-        06 Visual Categories
+        04 Visual Categories
       </p>
     </div>
   </div>
 </Reveal>
 
-<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-5 lg:gap-6">
   {visualPlaceholders.map((v, i) => (
     <Reveal key={v.label} delay={((i % 3) + 1) as 1 | 2 | 3}>
       <div className="group h-full">
