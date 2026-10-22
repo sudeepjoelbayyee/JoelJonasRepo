@@ -59,10 +59,26 @@ const sections = [
 ];
 
 const visualPlaceholders = [
-  { label: 'Channel Screenshot', aspect: 'aspect-[4/3]' },
-  { label: 'YouTube Analytics', aspect: 'aspect-[4/3]' },
-  { label: 'Content Examples', aspect: 'aspect-[4/3]' },
-  { label: 'Audience Geography', aspect: 'aspect-[4/3]' },
+  {
+    label: 'Channel Screenshot',
+    aspect: 'aspect-[16/9]',
+    imageUrl: '/Images/JGI/Channel_Screenshot.png',
+  },
+  {
+    label: 'YouTube Analytics',
+    aspect: 'aspect-[16/9]',
+    imageUrl: '/Images/JGI/YouTube_Analytics.png',
+  },
+  {
+    label: 'Content Examples',
+    aspect: 'aspect-[4/3]',
+    imageUrl: '/Images/JGI/Content_Examples.png',
+  },
+  {
+    label: 'Audience Geography',
+    aspect: 'aspect-[16/9]',
+    imageUrl: '/Images/JGI/Audience_Geography.png',
+  },
 ];
 
 export function JgiCaseStudyPage() {
