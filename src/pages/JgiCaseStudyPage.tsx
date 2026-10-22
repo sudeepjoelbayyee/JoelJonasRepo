@@ -65,12 +65,12 @@ const visualPlaceholders = [
   {
     label: 'YouTube Analytics',
     aspect: 'aspect-[4/3]',
-    imageUrl: '/Images/JGI/YouTube_Analytics.png',
+    imageUrl: '/Images/JGI/Channel_analytics.png',
   },
   {
     label: 'Content Examples',
     aspect: 'aspect-[4/3]',
-    imageUrl: '/Images/JGI/Content_Examples.png',
+    imageUrl: '/Images/JGI/Channel_Content.png',
   },
   {
     label: 'Audience Geography',
