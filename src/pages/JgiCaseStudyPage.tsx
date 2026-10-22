@@ -4,8 +4,6 @@ import { Seo } from '@/components/Seo';
 import { Reveal } from '@/components/ui/Reveal';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { ButtonLink } from '@/components/ui/Button';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Image as ImageIcon } from 'lucide-react';
 
 const sections = [
   {
@@ -320,45 +318,28 @@ export function JgiCaseStudyPage() {
 
 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-5 lg:gap-6">
   {visualPlaceholders.map((v, i) => (
-    <Reveal key={v.label} delay={((i % 3) + 1) as 1 | 2 | 3}>
+    <Reveal key={v.label} delay={((i % 2) + 1) as 1 | 2}>
       <div className="group h-full">
-        {/* Visual placeholder frame */}
+        {/* Image frame */}
         <div
           className={`${v.aspect} relative overflow-hidden border border-ink-200 bg-cream-100`}
         >
-          {/* Subtle editorial background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white via-cream-100 to-ink-100/70" />
+          <img
+            src={v.imageUrl}
+            alt={v.label}
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-[1.03]"
+          />
 
-          {/* Decorative composition */}
-          <div className="absolute inset-0 p-5 sm:p-6">
-            <div className="h-full w-full border border-ink-200/70 relative flex items-center justify-center overflow-hidden">
-              <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full border border-ink-200/70" />
-              <div className="absolute -bottom-12 -left-10 w-36 h-36 rounded-full border border-ink-200/70" />
+          {/* Subtle hover overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-950/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-              <div className="relative flex flex-col items-center text-center px-4">
-                <div className="w-12 h-12 flex items-center justify-center border border-ink-200 bg-cream-50/80">
-                  <ImageIcon className="w-5 h-5 text-ink-400" />
-                </div>
-
-                <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-400">
-                  Asset {String(i + 1).padStart(2, '0')}
-                </p>
-
-                <p className="mt-2 font-display text-lg sm:text-xl text-ink-700">
-                  {v.label}
-                </p>
-
-                <span className="mt-3 h-px w-8 bg-ink-300" />
-
-                <p className="mt-3 text-xs text-ink-400">
-                  Project visual
-                </p>
-              </div>
-            </div>
+          {/* Asset number */}
+          <div className="absolute top-4 left-4 px-2.5 py-1 bg-cream-50/90 backdrop-blur-sm border border-ink-200">
+            <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-500">
+              Asset {String(i + 1).padStart(2, '0')}
+            </span>
           </div>
-
-          {/* Hover treatment */}
-          <div className="absolute inset-0 ring-1 ring-inset ring-ink-900/0 group-hover:ring-ink-900/10 transition-all duration-500" />
         </div>
 
         {/* Caption beneath each visual */}
@@ -367,6 +348,7 @@ export function JgiCaseStudyPage() {
             <h3 className="text-sm font-medium text-ink-900">
               {v.label}
             </h3>
+
             <p className="mt-1 text-xs text-ink-400">
               Joel's Gospel Inspirations
             </p>
@@ -380,7 +362,6 @@ export function JgiCaseStudyPage() {
     </Reveal>
   ))}
 </div>
-
 
         {/* Closing statement */}
         <Reveal>
