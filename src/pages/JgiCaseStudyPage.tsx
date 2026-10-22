@@ -61,12 +61,12 @@ const sections = [
 const visualPlaceholders = [
   {
     label: 'Channel Screenshot',
-    aspect: 'aspect-[16/9]',
+    aspect: 'aspect-[4/3]',
     imageUrl: '/Images/JGI/Channel_Screenshot.png',
   },
   {
     label: 'YouTube Analytics',
-    aspect: 'aspect-[16/9]',
+    aspect: 'aspect-[4/3]',
     imageUrl: '/Images/JGI/YouTube_Analytics.png',
   },
   {
@@ -76,7 +76,7 @@ const visualPlaceholders = [
   },
   {
     label: 'Audience Geography',
-    aspect: 'aspect-[16/9]',
+    aspect: 'aspect-[4/3]',
     imageUrl: '/Images/JGI/Audience_Geography.png',
   },
 ];
