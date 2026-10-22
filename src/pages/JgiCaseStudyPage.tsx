@@ -10,7 +10,7 @@ import { ArrowLeft, ArrowUpRight, Image as ImageIcon } from 'lucide-react';
 const sections = [
   {
     title: 'Overview',
-    body: "Joel's Gospel Inspirations (JGI) is a faith-based digital media platform built and operated by Sudeep Joel and Sushanth Jonas — the same two founders behind Joel & Jonas. What began as a creative project grew into a global digital audience of 380K+ YouTube subscribers and a multi-platform presence.",
+    body: "Joel's Gospel Inspirations (JGI) is a faith-based digital media platform built and operated by Sudeep Joel and Sushanth Jonas — the same two founders behind Joel & Jonas. What began as a creative project grew into a global digital audience of 400K+ YouTube subscribers and a multi-platform presence.",
   },
   {
     title: 'The Challenge',
@@ -50,7 +50,7 @@ const sections = [
   },
   {
     title: 'Results',
-    body: 'JGI grew to 380K+ YouTube subscribers with a global audience and multi-platform presence. The platform stands as proof that combining creative production with digital strategy can build a substantial, engaged audience from the ground up.',
+    body: 'JGI grew to 400K+ YouTube subscribers with a global audience and multi-platform presence. The platform stands as proof that combining creative production with digital strategy can build a substantial, engaged audience from the ground up.',
   },
   {
     title: 'Key Learnings',
@@ -217,7 +217,7 @@ export function JgiCaseStudyPage() {
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-px bg-ink-200 border border-ink-200">
               <div className="bg-cream-100 p-6 lg:p-7">
                 <p className="font-display text-3xl lg:text-4xl text-ink-900">
-                  380K+
+                  400K+
                 </p>
                 <p className="mt-2 text-xs uppercase tracking-wider text-ink-500">
                   YouTube subscribers
@@ -397,7 +397,7 @@ export function JgiCaseStudyPage() {
         <div className="max-w-8xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
             {[
-              { value: '380K+', label: 'YouTube subscribers' },
+              { value: '400K+', label: 'YouTube subscribers' },
               { value: 'Global', label: 'Audience reach' },
               { value: 'Multi-platform', label: 'Digital presence' },
             ].map((stat, i) => (
