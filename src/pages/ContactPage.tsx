@@ -1,6 +1,12 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Linkedin, Instagram, Youtube, Mail } from 'lucide-react';
-import * as XLSX from 'xlsx';
+import {
+  ArrowUpRight,
+  Check,
+  Linkedin,
+  Instagram,
+  Youtube,
+  Mail,
+} from 'lucide-react';
 import { Seo } from '@/components/Seo';
 import { Reveal } from '@/components/ui/Reveal';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -13,10 +19,6 @@ interface FormData {
   engagementType: string;
   lookingFor: string;
   message: string;
-}
-
-interface Submission extends FormData {
-  submittedAt: string;
 }
 
 const initialForm: FormData = {
@@ -37,14 +39,19 @@ const engagementTypes = [
   'Other',
 ];
 
-const STORAGE_KEY = 'joel-jonas-contact-submissions';
+const GOOGLE_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbxfLjhoYwPHmBumJqXMCxZtT4g07B-JYz2KgvuejaICbxBKZese9BNMfy3s4LvQxG3D/exec';
 
 export function ContactPage() {
   const [form, setForm] = useState<FormData>(initialForm);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
   ) => {
     setForm({
       ...form,
@@ -52,80 +59,75 @@ export function ContactPage() {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const newSubmission: Submission = {
-      ...form,
-      submittedAt: new Date().toLocaleString('en-IN', {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-      }),
-    };
+    setIsSubmitting(true);
+    setSubmitError('');
 
     try {
-      // Get previously submitted entries from this browser.
-      const existingSubmissions: Submission[] = JSON.parse(
-        localStorage.getItem(STORAGE_KEY) || '[]'
+      /*
+       * URLSearchParams is intentionally used here instead of JSON.
+       * This allows the Google Apps Script endpoint to receive the
+       * form values through e.parameter without requiring CORS
+       * configuration on the Google side.
+       */
+
+      const formData = new URLSearchParams();
+
+      formData.append('name', form.name);
+      formData.append('company', form.company);
+      formData.append('email', form.email);
+      formData.append('role', form.role);
+      formData.append(
+        'engagementType',
+        form.engagementType
+      );
+      formData.append(
+        'lookingFor',
+        form.lookingFor
+      );
+      formData.append('message', form.message);
+
+      formData.append(
+        'submittedAt',
+        new Date().toLocaleString('en-IN', {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        })
       );
 
-      // Add the new submission.
-      const updatedSubmissions = [
-        ...existingSubmissions,
-        newSubmission,
-      ];
+      /*
+       * no-cors is used because Google Apps Script Web Apps
+       * do not provide normal browser CORS handling for this
+       * type of frontend request.
+       */
 
-      // Save the updated submissions locally.
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(updatedSubmissions)
-      );
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formData,
+      });
 
-      // Create Excel worksheet.
-      const worksheetData = updatedSubmissions.map((submission) => ({
-        'Date & Time': submission.submittedAt,
-        Name: submission.name,
-        Company: submission.company,
-        'Work Email': submission.email,
-        Role: submission.role,
-        'Engagement Type': submission.engagementType,
-        'What They Are Looking For': submission.lookingFor,
-        Message: submission.message,
-      }));
+      /*
+       * With no-cors, the browser cannot read the response from
+       * Google Apps Script. If the request itself completes,
+       * we show the successful submission state.
+       */
 
-      const worksheet = XLSX.utils.json_to_sheet(worksheetData);
-
-      // Set organized column widths.
-      worksheet['!cols'] = [
-        { wch: 22 }, // Date & Time
-        { wch: 24 }, // Name
-        { wch: 24 }, // Company
-        { wch: 32 }, // Email
-        { wch: 24 }, // Role
-        { wch: 24 }, // Engagement Type
-        { wch: 40 }, // Looking For
-        { wch: 70 }, // Message
-      ];
-
-      // Create workbook.
-      const workbook = XLSX.utils.book_new();
-
-      XLSX.utils.book_append_sheet(
-        workbook,
-        worksheet,
-        'Contact Submissions'
-      );
-
-      // Download the Excel file.
-      XLSX.writeFile(
-        workbook,
-        'Joel-Jonas-Contact-Submissions.xlsx'
-      );
-
-      // Show success state.
       setSubmitted(true);
+      setForm(initialForm);
     } catch (error) {
-      console.error('Unable to save contact submission:', error);
+      console.error(
+        'Unable to submit contact form:',
+        error
+      );
+
+      setSubmitError(
+        'Something went wrong while submitting the form. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -187,6 +189,7 @@ export function ContactPage() {
                       onClick={() => {
                         setForm(initialForm);
                         setSubmitted(false);
+                        setSubmitError('');
                       }}
                       className="mt-8 text-sm font-medium text-ink-900 border-b border-ink-300 hover:border-ink-900 transition-colors duration-300 pb-1"
                     >
@@ -264,16 +267,26 @@ export function ContactPage() {
                       required
                     />
 
+                    {/* Error Message */}
+                    {submitError && (
+                      <div className="p-4 border border-red-200 bg-red-50 text-sm text-red-700">
+                        {submitError}
+                      </div>
+                    )}
+
                     {/* Submit */}
                     <button
                       type="submit"
-                      className="group inline-flex items-center gap-2 px-8 py-4 bg-ink-900 text-cream-50 text-sm font-medium tracking-wide hover:bg-ink-800 transition-colors duration-300"
+                      disabled={isSubmitting}
+                      className="group inline-flex items-center gap-2 px-8 py-4 bg-ink-900 text-cream-50 text-sm font-medium tracking-wide hover:bg-ink-800 transition-colors duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      Submit
+                      {isSubmitting ? 'Submitting...' : 'Submit'}
 
-                      <ArrowUpRight
-                        className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
+                      {!isSubmitting && (
+                        <ArrowUpRight
+                          className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                      )}
                     </button>
 
                   </form>
