@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import {
   ArrowUpRight,
@@ -39,6 +40,7 @@ const engagementTypes = [
   'Other',
 ];
 
+// Replace this with your deployed Google Apps Script Web app URL.
 const GOOGLE_SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbxfLjhoYwPHmBumJqXMCxZtT4g07B-JYz2KgvuejaICbxBKZese9BNMfy3s4LvQxG3D/exec';
 
@@ -53,78 +55,62 @@ export function ContactPage() {
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >
   ) => {
-    setForm({
-      ...form,
+    setForm((previousForm) => ({
+      ...previousForm,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (isSubmitting) return;
+
+    if (
+      !GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/macros/s/') ||
+      !GOOGLE_SCRIPT_URL.endsWith('/exec')
+    ) {
+      setSubmitError(
+        'The contact form connection has not been configured yet. Please try again later.'
+      );
+      return;
+    }
 
     setIsSubmitting(true);
     setSubmitError('');
 
     try {
-      /*
-       * URLSearchParams is intentionally used here instead of JSON.
-       * This allows the Google Apps Script endpoint to receive the
-       * form values through e.parameter without requiring CORS
-       * configuration on the Google side.
-       */
+      const payload = new URLSearchParams();
 
-      const formData = new URLSearchParams();
+      payload.append('name', form.name);
+      payload.append('company', form.company);
+      payload.append('email', form.email);
+      payload.append('role', form.role);
+      payload.append('engagementType', form.engagementType);
+      payload.append('lookingFor', form.lookingFor);
+      payload.append('message', form.message);
 
-      formData.append('name', form.name);
-      formData.append('company', form.company);
-      formData.append('email', form.email);
-      formData.append('role', form.role);
-      formData.append(
-        'engagementType',
-        form.engagementType
-      );
-      formData.append(
-        'lookingFor',
-        form.lookingFor
-      );
-      formData.append('message', form.message);
-
-      formData.append(
-        'submittedAt',
-        new Date().toLocaleString('en-IN', {
-          dateStyle: 'medium',
-          timeStyle: 'short',
-        })
-      );
+      payload.append('submittedAt', new Date().toISOString());
 
       /*
-       * no-cors is used because Google Apps Script Web Apps
-       * do not provide normal browser CORS handling for this
-       * type of frontend request.
+       * Google Apps Script web apps do not provide a normal
+       * CORS response for this frontend request. no-cors lets
+       * the browser send the form, but the response cannot be
+       * read to confirm that the spreadsheet write succeeded.
        */
-
       await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
-        body: formData,
+        body: payload,
       });
-
-      /*
-       * With no-cors, the browser cannot read the response from
-       * Google Apps Script. If the request itself completes,
-       * we show the successful submission state.
-       */
 
       setSubmitted(true);
       setForm(initialForm);
     } catch (error) {
-      console.error(
-        'Unable to submit contact form:',
-        error
-      );
+      console.error('Contact form submission request failed:', error);
 
       setSubmitError(
-        'Something went wrong while submitting the form. Please try again.'
+        'We could not send your submission. Please try again or contact us by email.'
       );
     } finally {
       setIsSubmitting(false);
@@ -171,8 +157,11 @@ export function ContactPage() {
             <div className="lg:col-span-7">
               <Reveal>
                 {submitted ? (
-                  <div className="p-10 lg:p-16 bg-cream-100 border border-ink-100 text-center">
-
+                  <div
+                    className="p-10 lg:p-16 bg-cream-100 border border-ink-100 text-center"
+                    role="status"
+                    aria-live="polite"
+                  >
                     <div className="w-14 h-14 mx-auto flex items-center justify-center bg-ink-900 text-cream-50">
                       <Check className="w-7 h-7" />
                     </div>
@@ -182,10 +171,12 @@ export function ContactPage() {
                     </h2>
 
                     <p className="mt-4 text-ink-500 max-w-md mx-auto">
-                      Your details have been submitted successfully.
+                      Thank you for submitting your details. If your inquiry is
+                      time-sensitive, you can also contact us directly by email.
                     </p>
 
                     <button
+                      type="button"
                       onClick={() => {
                         setForm(initialForm);
                         setSubmitted(false);
@@ -195,14 +186,12 @@ export function ContactPage() {
                     >
                       Send another message
                     </button>
-
                   </div>
                 ) : (
                   <form
                     onSubmit={handleSubmit}
                     className="space-y-6"
                   >
-
                     {/* Name + Company */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <Field
@@ -267,11 +256,14 @@ export function ContactPage() {
                       required
                     />
 
-                    {/* Error Message */}
+                    {/* Submission error */}
                     {submitError && (
-                      <div className="p-4 border border-red-200 bg-red-50 text-sm text-red-700">
+                      <p
+                        role="alert"
+                        className="p-4 border border-red-200 bg-red-50 text-sm text-red-700"
+                      >
                         {submitError}
-                      </div>
+                      </p>
                     )}
 
                     {/* Submit */}
@@ -288,7 +280,6 @@ export function ContactPage() {
                         />
                       )}
                     </button>
-
                   </form>
                 )}
               </Reveal>
@@ -310,7 +301,6 @@ export function ContactPage() {
                       className="inline-flex items-center gap-2 text-lg text-ink-900 hover:text-ink-700 transition-colors duration-300"
                     >
                       <Mail className="w-4 h-4 text-ink-400" />
-
                       collabs.joelsgospel@gmail.com
                     </a>
                   </div>
@@ -338,14 +328,14 @@ export function ContactPage() {
                           href: '#',
                           icon: Youtube,
                         },
-                      ].map((s) => (
-                        <li key={s.label}>
+                      ].map((social) => (
+                        <li key={social.label}>
                           <a
-                            href={s.href}
+                            href={social.href}
                             className="inline-flex items-center gap-3 text-ink-700 hover:text-ink-900 transition-colors duration-300"
                           >
-                            <s.icon className="w-4 h-4 text-ink-400" />
-                            {s.label}
+                            <social.icon className="w-4 h-4 text-ink-400" />
+                            {social.label}
                           </a>
                         </li>
                       ))}
@@ -374,7 +364,6 @@ export function ContactPage() {
                       worldwide.
                     </p>
                   </div>
-
                 </div>
               </Reveal>
             </div>
@@ -414,9 +403,7 @@ function Field({
         className="block text-xs font-mono uppercase tracking-[0.15em] text-ink-400 mb-3"
       >
         {label}{' '}
-        {required && (
-          <span className="text-ink-600">*</span>
-        )}
+        {required && <span className="text-ink-600">*</span>}
       </label>
 
       <input
@@ -473,9 +460,9 @@ function SelectField({
           {placeholder}
         </option>
 
-        {options.map((opt) => (
-          <option key={opt} value={opt}>
-            {opt}
+        {options.map((option) => (
+          <option key={option} value={option}>
+            {option}
           </option>
         ))}
       </select>
@@ -509,9 +496,7 @@ function TextAreaField({
         className="block text-xs font-mono uppercase tracking-[0.15em] text-ink-400 mb-3"
       >
         {label}{' '}
-        {required && (
-          <span className="text-ink-600">*</span>
-        )}
+        {required && <span className="text-ink-600">*</span>}
       </label>
 
       <textarea
