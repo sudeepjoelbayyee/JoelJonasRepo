@@ -1,12 +1,10 @@
-
 import { useState } from 'react';
 import {
   ArrowUpRight,
   Check,
-  Linkedin,
-  Instagram,
   Youtube,
   Mail,
+  Phone,
 } from 'lucide-react';
 import { Seo } from '@/components/Seo';
 import { Reveal } from '@/components/ui/Reveal';
@@ -40,7 +38,7 @@ const engagementTypes = [
   'Other',
 ];
 
-// Replace this with your deployed Google Apps Script Web app URL.
+// Your deployed Google Apps Script Web app URL.
 const GOOGLE_SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbxfLjhoYwPHmBumJqXMCxZtT4g07B-JYz2KgvuejaICbxBKZese9BNMfy3s4LvQxG3D/exec';
 
@@ -89,7 +87,6 @@ export function ContactPage() {
       payload.append('engagementType', form.engagementType);
       payload.append('lookingFor', form.lookingFor);
       payload.append('message', form.message);
-
       payload.append('submittedAt', new Date().toISOString());
 
       /*
@@ -142,7 +139,8 @@ export function ContactPage() {
 
           <Reveal delay={2}>
             <p className="mt-8 text-lg lg:text-xl text-ink-500 leading-relaxed max-w-3xl">
-              Tell us what you're building, where you need support and what you want to achieve.
+              Tell us what you're building, where you need support and what
+              you want to achieve.
             </p>
           </Reveal>
         </div>
@@ -171,8 +169,9 @@ export function ContactPage() {
                     </h2>
 
                     <p className="mt-4 text-ink-500 max-w-md mx-auto">
-                      Thank you for submitting your details. If your inquiry is
-                      time-sensitive, you can also contact us directly by email.
+                      Thank you for submitting your details. If your inquiry
+                      is time-sensitive, you can also contact us directly
+                      by email.
                     </p>
 
                     <button
@@ -275,9 +274,7 @@ export function ContactPage() {
                       {isSubmitting ? 'Submitting...' : 'Submit'}
 
                       {!isSubmitting && (
-                        <ArrowUpRight
-                          className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        />
+                        <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       )}
                     </button>
                   </form>
@@ -305,45 +302,39 @@ export function ContactPage() {
                     </a>
                   </div>
 
-                  {/* Social */}
+                  {/* YouTube Channels */}
                   <div>
                     <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400 mb-4">
-                      Social
+                      YouTube Channels
                     </p>
 
-                    <ul className="space-y-3">
-                      {[
-                        {
-                          label: 'LinkedIn',
-                          href: '#',
-                          icon: Linkedin,
-                        },
-                        {
-                          label: 'Instagram',
-                          href: '#',
-                          icon: Instagram,
-                        },
-                        {
-                          label: 'YouTube',
-                          href: '#',
-                          icon: Youtube,
-                        },
-                      ].map((social) => (
-                        <li key={social.label}>
-                          <a
-                            href={social.href}
-                            className="inline-flex items-center gap-3 text-ink-700 hover:text-ink-900 transition-colors duration-300"
-                          >
-                            <social.icon className="w-4 h-4 text-ink-400" />
-                            {social.label}
-                          </a>
-                        </li>
-                      ))}
+                    <ul className="space-y-4">
+                      <li>
+                        <a
+                          href="https://www.youtube.com/@joelsgospelinspirations"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-3 text-ink-700 hover:text-ink-900 transition-colors duration-300"
+                        >
+                          <Youtube className="w-4 h-4 text-ink-400 shrink-0" />
+                          <span>English Channel</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 text-ink-400" />
+                        </a>
+                      </li>
+
+                      <li>
+                        <a
+                          href="https://www.youtube.com/@JGI_Hindi"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-3 text-ink-700 hover:text-ink-900 transition-colors duration-300"
+                        >
+                          <Youtube className="w-4 h-4 text-ink-400 shrink-0" />
+                          <span>Hindi Channel</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 text-ink-400" />
+                        </a>
+                      </li>
                     </ul>
-
-                    <p className="mt-3 text-xs text-ink-400">
-                      Placeholder — add your real profile links.
-                    </p>
                   </div>
 
                   {/* Phone */}
@@ -352,18 +343,23 @@ export function ContactPage() {
                       Phone
                     </p>
 
-                    <p className="text-ink-500 text-sm">
-                      Optional phone number placeholder
-                    </p>
+                    <a
+                      href="tel:+917671989231"
+                      className="inline-flex items-center gap-3 text-ink-700 hover:text-ink-900 transition-colors duration-300"
+                    >
+                      <Phone className="w-4 h-4 text-ink-400" />
+                      <span>7671989231</span>
+                    </a>
                   </div>
 
                   {/* Availability */}
                   <div className="pt-8 border-t border-ink-100">
                     <p className="text-sm text-ink-500 leading-relaxed">
-                      Available for long-term partnerships, retainers, and embedded engagements
-                      worldwide.
+                      Available for long-term partnerships, retainers, and
+                      embedded engagements worldwide.
                     </p>
                   </div>
+
                 </div>
               </Reveal>
             </div>
