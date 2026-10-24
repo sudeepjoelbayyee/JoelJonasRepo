@@ -38,6 +38,13 @@ const engagementTypes = [
   'Other',
 ];
 
+const GMAIL_COMPOSE_DESTINATION =
+  'https://mail.google.com/mail/?view=cm&fs=1&to=collabs.joelsgospel@gmail.com';
+
+const GMAIL_COMPOSE_URL =
+  'https://accounts.google.com/AccountChooser?service=mail&continue=' +
+  encodeURIComponent(GMAIL_COMPOSE_DESTINATION);
+
 // Your deployed Google Apps Script Web app URL.
 const GOOGLE_SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbxfLjhoYwPHmBumJqXMCxZtT4g07B-JYz2KgvuejaICbxBKZese9BNMfy3s4LvQxG3D/exec';
@@ -282,6 +289,8 @@ export function ContactPage() {
               </Reveal>
             </div>
 
+            
+
             {/* Contact Information */}
             <div className="lg:col-span-4 lg:col-start-9">
               <Reveal delay={1}>
@@ -294,7 +303,7 @@ export function ContactPage() {
   </p>
 
   <a
-    href="https://mail.google.com/mail/?view=cm&fs=1&to=collabs.joelsgospel@gmail.com"
+    href={GMAIL_COMPOSE_URL}
     target="_blank"
     rel="noopener noreferrer"
     className="inline-flex items-center gap-2 text-lg text-ink-900 hover:text-ink-700 transition-colors duration-300"
