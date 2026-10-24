@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { Seo } from '@/components/Seo';
 import { Reveal } from '@/components/ui/Reveal';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -56,10 +56,20 @@ const sections = [
   },
 ];
 
-const featuredVisual = {
-  label: 'Channel Screenshot',
-  imageUrl: '/Images/JGI/Channel_Screenshot.png',
-};
+const featuredVisuals = [
+  {
+    label: 'English Channel',
+    imageUrl: '/Images/JGI/Channel_English.png',
+    url: 'https://www.youtube.com/@joelsgospelinspirations',
+    description: "Joel's Gospel Inspirations · English",
+  },
+  {
+    label: 'Hindi Channel',
+    imageUrl: '/Images/JGI/Channel_Hindi.png',
+    url: 'https://www.youtube.com/@JGI_Hindi',
+    description: "Joel's Gospel Inspirations · Hindi",
+  },
+];
 
 export function JgiCaseStudyPage() {
   return (
@@ -71,6 +81,7 @@ export function JgiCaseStudyPage() {
 
       {/* Hero */}
       <section className="relative min-h-screen pt-40 lg:pt-52 pb-16 lg:pb-24 bg-ink-950 text-cream-50 grain overflow-hidden">
+
         {/* Full-screen background image */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <img
@@ -138,9 +149,10 @@ export function JgiCaseStudyPage() {
         </div>
       </section>
 
-      {/* Case Study Content */}
+      {/* Main Case Study */}
       <section className="py-24 lg:py-32 bg-cream-50">
         <div className="max-w-8xl mx-auto px-6 lg:px-12">
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
 
             {/* Left: Case study navigation */}
@@ -194,8 +206,12 @@ export function JgiCaseStudyPage() {
                   className="scroll-mt-28 pb-12 lg:pb-16 border-b border-ink-200"
                 >
                   <div className="flex items-center gap-4 mb-8">
-                    <span className="font-mono text-sm text-ink-400">01</span>
+                    <span className="font-mono text-sm text-ink-400">
+                      01
+                    </span>
+
                     <span className="w-12 h-px bg-ink-300" />
+
                     <span className="font-mono text-xs uppercase tracking-[0.15em] text-ink-400">
                       The platform
                     </span>
@@ -213,10 +229,12 @@ export function JgiCaseStudyPage() {
                   </p>
 
                   <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-px bg-ink-200 border border-ink-200">
+
                     <div className="bg-cream-100 p-6 lg:p-7">
                       <p className="font-display text-3xl lg:text-4xl text-ink-900">
                         400K+
                       </p>
+
                       <p className="mt-2 text-xs uppercase tracking-wider text-ink-500">
                         YouTube subscribers
                       </p>
@@ -226,6 +244,7 @@ export function JgiCaseStudyPage() {
                       <p className="font-display text-2xl lg:text-3xl text-ink-900">
                         Global
                       </p>
+
                       <p className="mt-2 text-xs uppercase tracking-wider text-ink-500">
                         Audience
                       </p>
@@ -235,10 +254,12 @@ export function JgiCaseStudyPage() {
                       <p className="font-display text-2xl lg:text-3xl text-ink-900">
                         Two
                       </p>
+
                       <p className="mt-2 text-xs uppercase tracking-wider text-ink-500">
                         Integrated disciplines
                       </p>
                     </div>
+
                   </div>
                 </article>
               </Reveal>
@@ -254,6 +275,7 @@ export function JgiCaseStudyPage() {
                         id={`section-${number - 1}`}
                         className="scroll-mt-28 py-10 lg:py-12 border-b border-ink-200 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10"
                       >
+
                         <div className="md:col-span-4">
                           <p className="font-mono text-sm text-ink-300">
                             {String(number).padStart(2, '0')}
@@ -269,116 +291,155 @@ export function JgiCaseStudyPage() {
                             {section.body}
                           </p>
                         </div>
+
                       </article>
                     </Reveal>
                   );
                 })}
               </div>
 
-              {/* Featured Visual */}
+              {/* Featured Visuals */}
               <Reveal>
                 <section
                   className="mt-20 lg:mt-28 pt-12 lg:pt-16 border-t border-ink-200"
                   aria-labelledby="featured-visual-heading"
                 >
-                  {/* Editorial heading and visual index */}
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 mb-8 lg:mb-10">
+
+                  {/* Heading */}
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 mb-10 lg:mb-12">
+
                     <div className="md:col-span-8">
-                      <Eyebrow>Featured Visual</Eyebrow>
+                      <Eyebrow>Featured Visuals</Eyebrow>
 
                       <h2
                         id="featured-visual-heading"
                         className="mt-5 font-display text-display-md text-ink-900 leading-tight"
                       >
-                        The channel,{' '}
+                        Two channels,{' '}
                         <span className="italic text-ink-500">
-                          at a glance.
+                          one vision.
                         </span>
                       </h2>
 
                       <p className="mt-4 text-base text-ink-500 leading-relaxed max-w-xl">
-                        A single view of the platform behind the stories — the
-                        starting point for our creative work and audience growth.
+                        Explore the two YouTube channels that make up
+                        Joel's Gospel Inspirations — each built for a
+                        different audience while sharing the same creative
+                        foundation.
                       </p>
                     </div>
 
                     <div className="md:col-span-4 flex md:justify-end md:items-end">
                       <div className="border-l border-ink-300 pl-4 py-1">
                         <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-400">
-                          Featured asset
+                          Channel portfolio
                         </p>
+
                         <p className="mt-2 text-sm text-ink-900">
-                          01 <span className="text-ink-300">/</span> 01
+                          02 <span className="text-ink-300">/</span> 02
                         </p>
                       </div>
                     </div>
+
                   </div>
 
-                  {/* Premium frame: original screenshot proportions are preserved */}
-                  <div className="group relative isolate">
-                    {/* Subtle offset outline */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute -right-2 -bottom-2 sm:-right-3 sm:-bottom-3 w-full h-full border border-ink-200"
-                    />
+                  {/* Two Channel Images */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
 
-                    <div className="relative border border-ink-800 bg-ink-950 p-2 sm:p-3 lg:p-4 shadow-[0_24px_70px_rgba(20,20,20,0.12)]">
-
-                      {/* Minimal interface-style header */}
-                      <div className="flex items-center justify-between gap-3 px-3 sm:px-4 py-3 sm:py-3.5 border-b border-ink-700">
-                        <div
-                          className="flex items-center gap-1.5 shrink-0"
-                          aria-hidden="true"
+                    {featuredVisuals.map((visual, i) => (
+                      <Reveal
+                        key={visual.label}
+                        delay={(i + 1) as 1 | 2}
+                      >
+                        <a
+                          href={visual.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group block"
+                          aria-label={`Open ${visual.label} YouTube channel`}
                         >
-                          <span className="w-2 h-2 rounded-full bg-ink-500" />
-                          <span className="w-2 h-2 rounded-full bg-ink-600" />
-                          <span className="w-2 h-2 rounded-full bg-ink-700" />
-                        </div>
 
-                        <p className="min-w-0 truncate font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-ink-300 text-center">
-                          Joel's Gospel Inspirations
-                        </p>
+                          {/* Image frame */}
+                          <div className="relative">
 
-                        <span className="shrink-0 font-mono text-[9px] sm:text-[10px] text-ink-500">
-                          JGI / 01
-                        </span>
-                      </div>
+                            {/* Offset editorial border */}
+                            <div
+                              aria-hidden="true"
+                              className="absolute -right-2 -bottom-2 sm:-right-3 sm:-bottom-3 w-full h-full border border-ink-200 transition-transform duration-500 group-hover:translate-x-1 group-hover:translate-y-1"
+                            />
 
-                      {/* Screenshot */}
-                      <div className="relative overflow-hidden bg-cream-100">
-                        <img
-                          src={featuredVisual.imageUrl}
-                          alt="Channel screenshot of Joel's Gospel Inspirations on YouTube"
-                          loading="lazy"
-                          className="block w-full h-auto object-contain transition-transform duration-700 ease-smooth group-hover:scale-[1.005]"
-                        />
-                      </div>
-                    </div>
+                            {/* Main frame */}
+                            <div className="relative border border-ink-800 bg-ink-950 p-2 sm:p-3 shadow-[0_24px_70px_rgba(20,20,20,0.12)] overflow-hidden">
+
+                              {/* Browser-style header */}
+                              <div className="flex items-center justify-between gap-3 px-3 sm:px-4 py-3 border-b border-ink-700">
+
+                                <div
+                                  className="flex items-center gap-1.5 shrink-0"
+                                  aria-hidden="true"
+                                >
+                                  <span className="w-2 h-2 rounded-full bg-ink-500" />
+                                  <span className="w-2 h-2 rounded-full bg-ink-600" />
+                                  <span className="w-2 h-2 rounded-full bg-ink-700" />
+                                </div>
+
+                                <p className="min-w-0 truncate font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-ink-300 text-center">
+                                  {visual.label}
+                                </p>
+
+                                <ExternalLink className="w-3.5 h-3.5 text-ink-500 shrink-0 transition-colors duration-300 group-hover:text-cream-50" />
+                              </div>
+
+                              {/* Screenshot */}
+                              <div className="relative overflow-hidden bg-cream-100">
+
+                                <img
+                                  src={visual.imageUrl}
+                                  alt={`${visual.label} YouTube channel screenshot`}
+                                  loading="lazy"
+                                  className="block w-full h-auto object-contain transition-transform duration-700 ease-smooth group-hover:scale-[1.015]"
+                                />
+
+                                {/* Hover overlay */}
+                                <div className="absolute inset-0 bg-ink-950/0 group-hover:bg-ink-950/10 transition-colors duration-500" />
+
+                              </div>
+
+                            </div>
+                          </div>
+
+                          {/* Caption */}
+                          <div className="relative mt-6 flex items-start justify-between gap-4">
+
+                            <div>
+                              <h3 className="text-base font-medium text-ink-900">
+                                {visual.label}
+                              </h3>
+
+                              <p className="mt-1 text-xs text-ink-400">
+                                {visual.description}
+                              </p>
+                            </div>
+
+                            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-400 pt-1">
+                              View channel
+                            </span>
+
+                          </div>
+
+                        </a>
+                      </Reveal>
+                    ))}
+
                   </div>
 
-                  {/* Caption and metadata */}
-                  <div className="relative mt-6 sm:mt-7 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                    <div>
-                      <h3 className="text-sm font-medium text-ink-900">
-                        {featuredVisual.label}
-                      </h3>
-                      <p className="mt-1 text-xs text-ink-400">
-                        Joel's Gospel Inspirations · YouTube channel
-                      </p>
-                    </div>
-
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-400 sm:text-right">
-                      Creative production{' '}
-                      <span className="text-ink-300">·</span>{' '}
-                      Audience growth
-                    </p>
-                  </div>
                 </section>
               </Reveal>
 
               {/* Closing statement */}
               <Reveal>
                 <div className="mt-12 lg:mt-16 p-8 lg:p-12 bg-ink-950 text-cream-50 grain">
+
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400">
                     The takeaway
                   </p>
@@ -395,6 +456,7 @@ export function JgiCaseStudyPage() {
                     This is the principle behind Joel & Jonas: connecting
                     storytelling, production and digital growth within one team.
                   </p>
+
                 </div>
               </Reveal>
 
@@ -406,21 +468,41 @@ export function JgiCaseStudyPage() {
       {/* Results */}
       <section className="py-24 lg:py-40 bg-cream-100 border-t border-ink-100">
         <div className="max-w-8xl mx-auto px-6 lg:px-12">
+
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+
             {[
-              { value: '400K+', label: 'YouTube subscribers' },
-              { value: 'Global', label: 'Audience reach' },
-              { value: 'Multi-platform', label: 'Digital presence' },
+              {
+                value: '400K+',
+                label: 'YouTube subscribers',
+              },
+              {
+                value: 'Global',
+                label: 'Audience reach',
+              },
+              {
+                value: 'Multi-platform',
+                label: 'Digital presence',
+              },
             ].map((stat, i) => (
-              <Reveal key={stat.label} delay={(i + 1) as 1 | 2 | 3}>
+              <Reveal
+                key={stat.label}
+                delay={(i + 1) as 1 | 2 | 3}
+              >
                 <div className="p-10 lg:p-12 bg-cream-50 border border-ink-100">
+
                   <p className="font-display text-4xl lg:text-5xl text-ink-900">
                     {stat.value}
                   </p>
-                  <p className="mt-3 text-sm text-ink-500">{stat.label}</p>
+
+                  <p className="mt-3 text-sm text-ink-500">
+                    {stat.label}
+                  </p>
+
                 </div>
               </Reveal>
             ))}
+
           </div>
 
           <Reveal delay={4}>
@@ -428,12 +510,14 @@ export function JgiCaseStudyPage() {
               Only stated facts are shown. No additional metrics have been fabricated.
             </p>
           </Reveal>
+
         </div>
       </section>
 
-      {/* Final CTA */}
+      {/* CTA */}
       <section className="py-24 lg:py-32 bg-ink-950 text-cream-50 grain">
         <div className="max-w-8xl mx-auto px-6 lg:px-12 text-center">
+
           <Reveal>
             <h2 className="text-display-sm font-display text-cream-50 text-balance">
               Want to build something with us?
@@ -446,6 +530,7 @@ export function JgiCaseStudyPage() {
               </ButtonLink>
             </div>
           </Reveal>
+
         </div>
       </section>
     </>
