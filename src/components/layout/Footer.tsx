@@ -23,9 +23,6 @@ const socialLinks = [
   },
 ];
 
-const GMAIL_COMPOSE_URL =
-  'https://mail.google.com/mail/?view=cm&fs=1&to=collabs.joelsgospel@gmail.com';
-
 export function Footer() {
   return (
     <footer className="bg-ink-950 text-cream-50 grain">
@@ -50,10 +47,10 @@ export function Footer() {
             </p>
 
             <p className="mt-6 max-w-md text-ink-300 leading-relaxed text-base">
-              Independent digital media and growth team founded by Sudeep
-              Joel & Sushanth Jonas.
+              Independent digital media and growth team founded by Sudeep Joel & Sushanth Jonas.
             </p>
 
+            {/* YouTube Channels */}
             <div className="mt-8 flex items-center gap-4">
               {socialLinks.map((social) => (
                 <a
@@ -98,7 +95,7 @@ export function Footer() {
             </p>
 
             <a
-              href={GMAIL_COMPOSE_URL}
+              href="https://gmail.com"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-ink-200 hover:text-cream-50 transition-colors duration-300"
