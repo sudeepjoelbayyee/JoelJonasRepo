@@ -12,7 +12,7 @@ const footerLinks = [
 
 const socialLinks = [
   {
-    label: 'Joel’s Gospel Inspirations (English)',
+    label: 'Joel’s Gospel Inspirations — English',
     href: 'https://www.youtube.com/@joelsgospelinspirations',
     icon: Youtube,
   },
@@ -23,13 +23,16 @@ const socialLinks = [
   },
 ];
 
+const GMAIL_COMPOSE_URL =
+  'https://gmail.com/mail/?view=cm&fs=1&to=collabs.joelsgospel@gmail.com';
+
 export function Footer() {
   return (
     <footer className="bg-ink-950 text-cream-50 grain">
       <div className="max-w-8xl mx-auto px-6 lg:px-12 py-20 lg:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
 
-          {/* Brand & Social Links */}
+          {/* Brand & YouTube */}
           <div className="lg:col-span-5">
             <Link
               to="/"
@@ -47,7 +50,8 @@ export function Footer() {
             </p>
 
             <p className="mt-6 max-w-md text-ink-300 leading-relaxed text-base">
-              Independent digital media and growth team founded by Sudeep Joel & Sushanth Jonas.
+              Independent digital media and growth team founded by Sudeep Joel
+              & Sushanth Jonas.
             </p>
 
             {/* YouTube Channels */}
@@ -95,12 +99,13 @@ export function Footer() {
             </p>
 
             <a
-              href="https://gmail.com"
+              href={GMAIL_COMPOSE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-ink-200 hover:text-cream-50 transition-colors duration-300"
             >
               collabs.joelsgospel@gmail.com
+
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 
@@ -113,6 +118,7 @@ export function Footer() {
               className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 border border-ink-700 text-cream-50 text-sm font-medium hover:bg-ink-800 transition-colors duration-300"
             >
               Start a Conversation
+
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
