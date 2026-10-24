@@ -21,10 +21,10 @@ const overlapInfo: Record<string, string> = {
 };
 
 const heroImages: Record<string, string> = {
-  'Creative Production': 'https://images.pexels.com/photos/11063289/pexels-photo-11063289.jpeg?auto=compress&cs=tinysrgb&h=500&w=800',
-  'Content & YouTube': 'https://images.pexels.com/photos/34037222/pexels-photo-34037222.jpeg?auto=compress&cs=tinysrgb&h=500&w=800',
-  'Social & Digital': 'https://images.pexels.com/photos/29100774/pexels-photo-29100774.jpeg?auto=compress&cs=tinysrgb&h=500&w=800',
-  'Analytics & Growth': 'https://images.pexels.com/photos/27141316/pexels-photo-27141316.jpeg?auto=compress&cs=tinysrgb&h=500&w=800',
+  'Creative Production': 'https://images.pexels.com/photos/8102674/pexels-photo-8102674.jpeg?auto=compress&cs=tinysrgb&h=500&w=800',
+  'Content & YouTube': 'https://images.pexels.com/photos/33440278/pexels-photo-33440278.jpeg?auto=compress&cs=tinysrgb&h=500&w=800',
+  'Social & Digital': 'https://images.pexels.com/photos/15189496/pexels-photo-15189496.jpeg?auto=compress&cs=tinysrgb&h=500&w=800',
+  'Analytics & Growth': 'https://images.pexels.com/photos/7693218/pexels-photo-7693218.jpeg?auto=compress&cs=tinysrgb&h=500&w=800',
 };
 
 export function CapabilitiesPage() {
