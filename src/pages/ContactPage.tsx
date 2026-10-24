@@ -288,19 +288,22 @@ export function ContactPage() {
                 <div className="lg:sticky lg:top-28 space-y-10">
 
                   {/* Email */}
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400 mb-4">
-                      Email
-                    </p>
+<div>
+  <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400 mb-4">
+    Email
+  </p>
 
-                    <a
-                      href="mailto:collabs.joelsgospel@gmail.com"
-                      className="inline-flex items-center gap-2 text-lg text-ink-900 hover:text-ink-700 transition-colors duration-300"
-                    >
-                      <Mail className="w-4 h-4 text-ink-400" />
-                      collabs.joelsgospel@gmail.com
-                    </a>
-                  </div>
+  <a
+    href="https://mail.google.com/mail/?view=cm&fs=1&to=collabs.joelsgospel@gmail.com"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-2 text-lg text-ink-900 hover:text-ink-700 transition-colors duration-300"
+  >
+    <Mail className="w-4 h-4 text-ink-400" />
+    collabs.joelsgospel@gmail.com
+    <ArrowUpRight className="w-4 h-4 text-ink-400" />
+  </a>
+</div>
 
                   {/* YouTube Channels */}
                   <div>
