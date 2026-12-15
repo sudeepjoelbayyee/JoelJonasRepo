@@ -1,7 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
-import { ArrowUpRight, Play, Film, ChartNoAxesCombined, Layers, Search, X } from 'lucide-react';
+import { ArrowUpRight, Play, Film, Search, X } from 'lucide-react';
 import { Seo } from '@/components/Seo';
-import { capabilities } from '@/data/content';
 import './visual-portfolio.css';
 
 const base = (import.meta.env.VITE_R2_PUBLIC_URL || 'https://pub-0c6c69f9cc5a4bdfb347231ca16025b7.r2.dev').replace(/\/$/, '');
@@ -51,7 +50,7 @@ export function VisualPortfolio() {
   const close = ()=>{dialog.current?.close();setActive(null)};
   return <div className="jj">
     <Seo title="Joel & Jonas — Creative Production & Digital Growth" description="Two brothers. One digital team. Cinematic video production, content strategy, YouTube SEO and audience growth."/>
-    <header className="jj-nav"><a href="#home" className="jj-brand">joel<span>&</span>jonas.</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a></nav><a className="jj-pill" href="#contact">Let's talk <ArrowUpRight size={16}/></a></header>
+    <header className="jj-nav"><a href="#home" className="jj-brand">joel<span>&</span>jonas.</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a></nav><a className="jj-pill" href="#contact">Let's talk <ArrowUpRight size={16}/></a></header>
     <main id="home">
       <section className="jj-sketch" id="about">
   <div className="jj-sketch-inner">
@@ -88,8 +87,7 @@ export function VisualPortfolio() {
       {projects.map(g=><div className="jj-gallery" key={g.prefix}><div className="jj-gallery-head"><h4>{g.title}</h4><span>{g.vertical?'9:16':'16:9'} / 03 PROJECTS</span></div><div className={'jj-grid '+(g.vertical?'jj-vertical':'')}>{g.items.map(p=><Tile key={p.title} item={p} open={open}/>)}</div></div>)}
       </section>
       <section className="jj-wrap jj-section" id="jgi"><p className="jj-kicker">03 / Our own media platform</p><h2>Built from <em>zero.</em></h2><div className="jj-case"><div><p className="jj-stat"><GrowthCounter/></p><small>Subscriber milestone / December 2026</small><h3>Joel's Gospel Inspirations</h3><p>Creative storytelling meets YouTube strategy, publishing and audience development.</p><a className="jj-pill" href="https://www.youtube.com/@joelsgospelinspirations">Explore channel <ArrowUpRight size={16}/></a></div><a href="https://www.youtube.com/@joelsgospelinspirations"><img loading="lazy" src="/Images/JGI/Channel_English.png" alt="Joel's Gospel Inspirations English channel"/></a></div><div className="jj-grid">{['uHoplug1-9Q','DxCFSudvr-k','tyRBPwLi3yo'].map(id=><a className="jj-tile" key={id} href={'https://www.youtube.com/watch?v='+id} target="_blank" rel="noreferrer"><img loading="lazy" src={'https://img.youtube.com/vi/'+id+'/hqdefault.jpg'} alt="JGI video"/><span className="jj-tile-label"><Play/>Watch video</span></a>)}</div></section>
-      <section id="services" className="jj-wrap jj-section"><p className="jj-kicker">04 / Capabilities</p><h2>Two disciplines.<br/><em>One direction.</em></h2><div className="jj-services">{capabilities.map((c,i)=>{const Icon=[Film,Search,Layers,ChartNoAxesCombined][i];return <article key={c.number}><div className={"jj-cap-visual jj-cap-"+i}><Icon size={32}/><div>{[0,1,2,3,4].map(n=><i key={n} style={{animationDelay:n*.12+"s"}}/>)}</div></div><small>{c.number}</small><h3>{c.title}</h3><p>{c.services.slice(0,3).join(' · ')}</p></article>})}</div></section>
-      <section id="contact" className="jj-wrap jj-section jj-contact"><p className="jj-kicker">05 / Start a conversation</p><h2>Let's make<br/><em>something matter.</em></h2><a className="jj-pill" href="mailto:collabs.joelsgospel@gmail.com">Start a project <ArrowUpRight size={20}/></a><p>collabs.joelsgospel@gmail.com</p></section>
+      <section id="contact" className="jj-wrap jj-section jj-contact"><p className="jj-kicker">04 / Start a conversation</p><h2>Let's make<br/><em>something matter.</em></h2><a className="jj-pill" href="mailto:collabs.joelsgospel@gmail.com">Start a project <ArrowUpRight size={20}/></a><p>collabs.joelsgospel@gmail.com</p></section>
     </main><footer className="jj-wrap jj-footer"><a className="jj-brand" href="#home">joel<span>&</span>jonas.</a><span>Creative production / Digital growth</span><a href="#home">Back to top ↑</a></footer>
     <dialog ref={dialog} className="jj-dialog" onClose={()=>setActive(null)} onClick={e=>{if(e.target===dialog.current)close()}}>{active && <div><button className="jj-close" onClick={close} aria-label="Close video"><X/></button><video src={active.src} poster={active.poster} controls autoPlay playsInline/><h3>{active.title}</h3><p>Joel — Creative production · Jonas — SEO & content strategy</p></div>}</dialog>
   </div>;
