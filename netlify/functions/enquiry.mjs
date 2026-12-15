@@ -11,8 +11,10 @@ export const handler = async (event) => {
  const url=process.env.SHEETS_WEBHOOK_URL,secret=process.env.SHEETS_WEBHOOK_SECRET;
  if(!url||!secret)return reply(503,{ok:false});
  const result=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...clean,secret}),signal:AbortSignal.timeout(15000)});
- const payload=await result.json();if(!result.ok||payload.ok!==true)return reply(502,{ok:false});
+ if(!result.ok)return reply(502,{ok:false,diagnostic:'UPSTREAM_HTTP_'+result.status});
+ let payload;try{payload=await result.json();}catch{return reply(502,{ok:false,diagnostic:'UPSTREAM_NOT_JSON'});}
+ if(payload.ok!==true){const known={'Unauthorized':'WEBHOOK_AUTH_REJECTED','Required fields missing':'WEBHOOK_FIELDS_MISSING','Submission failed':'WEBHOOK_WRITE_FAILED'};return reply(502,{ok:false,diagnostic:known[payload.message]||'WEBHOOK_REJECTED'});}
  return reply(200,{ok:true});
- }catch{return reply(502,{ok:false});}
+ }catch{return reply(502,{ok:false,diagnostic:'REQUEST_FAILED'});}
 };
 // Contact integration configuration refreshed for deploy-preview verification.
