@@ -22,6 +22,14 @@ function Tile({item, open}: {item: Project; open: (p: Project)=>void}) {
     <span className="jj-tile-label"><Play size={20}/>{item.title}</span>
   </button>;
 }
+function SignatureAnimation(){return <section className="jj-signature jj-wrap" aria-label="Creative production and content strategy combine into content that works"><p className="jj-kicker">THE JOEL &amp; JONAS FORMULA</p><svg viewBox="0 0 340 235" role="img" aria-labelledby="jj-signature-title" style={{width:'100%',maxWidth:850,display:'block',margin:'auto',fontFamily:'Inter, sans-serif'}}><title id="jj-signature-title">Joel creates, Jonas optimizes, together they create content that works.</title>
+<rect x="8" y="15" width="142" height="110" rx="9" fill="#191c20" stroke="#454b46"/><rect x="190" y="15" width="142" height="110" rx="9" fill="#191c20" stroke="#454b46"/>
+<text x="20" y="34" fontSize="10" fill="#d9fa79" fontWeight="bold">JOEL / CREATE</text><text x="202" y="34" fontSize="10" fill="#d9fa79" fontWeight="bold">JONAS / OPTIMIZE</text>
+<rect x="20" y="44" width="118" height="34" rx="3" fill="#30353a"/><path d="M72 51 L72 71 L88 61Z" fill="#d9fa79"/>
+<g fill="#7985ae"><rect x="20" y="85" width="35" height="8" rx="2"/><rect x="58" y="85" width="48" height="8" rx="2"/><rect x="109" y="85" width="29" height="8" rx="2"/></g><g fill="#a58abd"><rect x="20" y="97" width="66" height="8" rx="2"/><rect x="89" y="97" width="49" height="8" rx="2"/></g><path d="M20 110 H138" stroke="#d9fa79" strokeDasharray="2 3"/><path className="jj-sig-playhead" d="M25 81 V115" stroke="white"/>
+<path d="M204 60 H320 M204 80 H320 M204 100 H320" stroke="#ffffff15"/><path className="jj-sig-chart" d="M204 105 L223 93 240 97 261 76 279 82 300 55 320 44" stroke="#d9fa79" fill="none" strokeWidth="2.5"/>
+<path d="M79 125 V145 Q79 165 100 165 H170 M261 125 V145 Q261 165 240 165 H170" fill="none" stroke="#d9fa7960" strokeWidth="1.5"/><circle className="jj-sig-dot jj-sig-left" r="3.5" fill="#d9fa79"/><circle className="jj-sig-dot jj-sig-right" r="3.5" fill="#d9fa79"/>
+<rect className="jj-sig-result" x="85" y="178" width="170" height="43" rx="8" fill="#d9fa79"/><text x="170" y="195" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#313a22">THE RESULT</text><text x="170" y="211" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#11170a">CONTENT THAT WORKS.</text><path d="M170 165 V178" stroke="#d9fa79" strokeWidth="2"/></svg><p style={{textAlign:'center',fontSize:11,color:'#a4aaa2'}}>Creative workflow illustration · not actual analytics</p></section>}
 function Workflow() {
  const ref=useRef<HTMLElement>(null);
  const [step,setStep]=useState(0);
@@ -71,6 +79,7 @@ export function VisualPortfolio() {
     <div className="jj-sketch-bottom"><p>We create content <strong>people want to watch.</strong><br/>And strategies that help it <strong>reach the right people.</strong></p><a href="#process" className="jj-sketch-cta">See how we work <span>↓</span></a></div>
   </div>
 </section>
+      <SignatureAnimation/>
       <Workflow/>
       <section id="work" className="jj-wrap jj-section"><p className="jj-kicker">02 / Selected work</p><h2>Work that <em>speaks.</em></h2><div className="jj-project-head"><div><p className="jj-kicker">Podcast / Entertainment</p><h3>Honest Townhall</h3></div><p>From cinematic episode trailers to platform-native short-form storytelling.</p></div>
       <div className="jj-credits"><div><Film/><strong>Sudeep Joel</strong><span>Video editing · Motion graphics · Creative production</span></div><div><Search/><strong>Sushanth Jonas</strong><span>SEO · Content strategy for these videos</span></div></div>
