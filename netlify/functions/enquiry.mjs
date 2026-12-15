@@ -15,3 +15,4 @@ export const handler = async (event) => {
  return reply(200,{ok:true});
  }catch{return reply(502,{ok:false});}
 };
+// Contact integration configuration refreshed for deploy-preview verification.
