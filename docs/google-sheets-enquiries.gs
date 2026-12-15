@@ -8,7 +8,7 @@ function doPost(e) {
  if(!secret||d.secret!==secret)return respond(false);
  const lock=LockService.getScriptLock();lock.waitLock(10000);
  try {
- const book=SpreadsheetApp.openById(props.getProperty('SPREADSHEET_ID'));
+ const book=SpreadsheetApp.openById(props.getProperty('SPREADSHEET_ID') || '1_qQotE696EKzu3Vp5-F03I3B2EAjROtmBmcUtA1BCMk');
  const sheet=book.getSheetByName('Enquiries')||book.insertSheet('Enquiries');
  if(sheet.getLastRow()===0)sheet.appendRow(['Timestamp','Name','Email','Company','Service','Budget','Timeline','Project details']);
  const safe=v=>{const s=String(v||'');return /^[=+\-@\t\r\n]/.test(s)?"'"+s:s;};
