@@ -17,3 +17,6 @@
 @media(min-width:1051px){.jj-left-note,.jj-right-note{width:118px;bottom:28%;font-size:22px;line-height:1.12;animation:jj-note-reveal .7s 1s both}.jj-left-note{left:auto;right:calc(100% + 28px);transform:rotate(-8deg)}.jj-right-note{right:auto;left:calc(100% + 28px);transform:rotate(8deg)}.jj-left-arrow,.jj-right-arrow{bottom:14%;width:48px}.jj-left-arrow{left:-76px}.jj-right-arrow{right:-76px}}
 @keyframes jj-note-reveal{from{opacity:0}to{opacity:1}}
 @media(min-width:1051px) and (max-width:1200px){.jj-left-note,.jj-right-note{width:94px;font-size:19px}.jj-left-note{right:calc(100% + 16px)}.jj-right-note{left:calc(100% + 16px)}}
+
+/* Annotations occupy their own layout row, never overlaying the name. */
+.jj-paper .jj-note-hand{position:static;display:block;width:auto;margin:14px 0 0;padding:10px 0 0;border-top:1px dashed #d9fa7944;transform:none;text-align:center;font-size:24px;line-height:1.15;animation:none;color:#d9fa79}.jj-paper .jj-note-hand br{display:none}.jj-paper .jj-left-arrow,.jj-paper .jj-right-arrow{display:none}.jj-paper h2{position:relative;z-index:1}.jj-paper .jj-note-hand{white-space:normal}@media(max-width:600px){.jj-paper .jj-note-hand{font-size:17px;margin-top:8px;padding-top:7px}}
