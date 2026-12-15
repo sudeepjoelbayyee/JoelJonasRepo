@@ -22,6 +22,15 @@ function Tile({item, open}: {item: Project; open: (p: Project)=>void}) {
   </button>;
 }
 function FounderMotion({optimize=false}:{optimize?:boolean}){return <svg className="jj-founder-motion" viewBox="0 0 142 110" role="img" aria-label={optimize?'Jonas: animated strategy growth illustration':'Joel: animated video editing timeline'}><rect x="1" y="1" width="140" height="108" rx="9" fill="#191c20" stroke="#454b46"/><text x="12" y="19" fontSize="10" fill="#d9fa79" fontWeight="bold">{optimize?'JONAS / OPTIMIZE':'JOEL / CREATE'}</text>{optimize?<><path d="M14 45 H130 M14 65 H130 M14 85 H130" stroke="#ffffff15"/><path className="jj-sig-chart" d="M14 90 L33 78 50 82 71 61 89 67 110 40 130 29" stroke="#d9fa79" fill="none" strokeWidth="2.5"/></>:<><rect x="12" y="29" width="118" height="34" rx="3" fill="#30353a"/><path d="M64 36 L64 56 L80 46Z" fill="#d9fa79"/><g fill="#7985ae"><rect x="12" y="70" width="35" height="8" rx="2"/><rect x="50" y="70" width="48" height="8" rx="2"/><rect x="101" y="70" width="29" height="8" rx="2"/></g><g fill="#a58abd"><rect x="12" y="82" width="66" height="8" rx="2"/><rect x="81" y="82" width="49" height="8" rx="2"/></g><path d="M12 95 H130" stroke="#d9fa79" strokeDasharray="2 3"/><path className="jj-sig-playhead" d="M17 66 V100" stroke="white"/></>}</svg>}
+function MobileWorkflow({open}:{open:(p:Project)=>void}){
+ const [step,setStep]=useState(0);
+ const start=useRef<number|null>(null);
+ const labels=['Raw','Create','Optimize','Publish'];
+ const titles=['Every story starts somewhere.','Make it worth watching.','Get it discovered.','Ready for the world.'];
+ const descriptions=['Unedited footage becomes a clear creative direction.','Editing, motion graphics and cinematic storytelling.','Audience research, titles, thumbnails and SEO.','Content made for the right audience and platform.'];
+ const clip=projects[0].items[0];
+ return <section className="jj-mobile-workflow jj-wrap jj-section" id="mobile-process"><p className="jj-kicker">01 / Our process</p><h2>Two minds.<br/><em>One mission.</em></h2><div className="jj-mobile-steps" aria-label="Production stages">{labels.map((label,i)=><button key={label} aria-pressed={step===i} onClick={()=>setStep(i)}>{label}</button>)}</div><div className="jj-mobile-stage" onTouchStart={e=>{start.current=e.touches[0].clientX}} onTouchEnd={e=>{if(start.current===null)return;const d=e.changedTouches[0].clientX-start.current;start.current=null;if(Math.abs(d)>50)setStep(s=>Math.max(0,Math.min(3,s+(d<0?1:-1))))}}><div className="jj-mobile-visual" key={step}>{step===0?<svg viewBox="0 0 240 130" role="img" aria-label="Raw camera footage"><rect x="12" y="8" width="216" height="114" rx="8" fill="#22272a" stroke="#777"/><path d="M30 38V24H48 M192 24H210V38 M30 92V106H48 M192 106H210V92" stroke="#d9fa79" fill="none"/><circle cx="120" cy="48" r="23" fill="#777f83"/><path d="M70 115Q72 77 120 77T170 115" fill="#777f83"/><circle cx="42" cy="36" r="4" fill="#ff7474"/><text x="51" y="40" fill="#eee" fontSize="9">REC</text></svg>:step===1?<button className="jj-mobile-preview" onClick={()=>open(clip)} aria-label="Play finished trailer"><img src={clip.poster} alt="Honest Townhall trailer"/><Play size={32}/></button>:step===2?<FounderMotion optimize/>:<div className="jj-mobile-devices"><img src={clip.poster} alt="Finished trailer"/><img src={projects[1].items[0].poster} alt="Finished short"/></div>}</div><h3>{titles[step]}</h3><p>{descriptions[step]}</p><div className="jj-mobile-dots">{labels.map((label,i)=><button key={label} aria-label={label} aria-pressed={step===i} onClick={()=>setStep(i)}/>)}</div></div><a className="jj-mobile-link" href="#work">Explore our work <ArrowUpRight size={16}/></a></section>
+}
 function Workflow() {
  const ref=useRef<HTMLElement>(null);
  const [step,setStep]=useState(0);
@@ -47,11 +56,12 @@ function ContactForm(){const [status,setStatus]=useState('');const [busy,setBusy
 export function VisualPortfolio() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [active,setActive] = useState<Project|null>(null);
+  const [menu,setMenu]=useState(false);
   const open = (p:Project)=>{setActive(p);dialog.current?.showModal()};
   const close = ()=>{dialog.current?.close();setActive(null)};
   return <div className="jj">
     <Seo title="Joel & Jonas — Creative Production & Digital Growth" description="Two brothers. One digital team. Cinematic video production, content strategy, YouTube SEO and audience growth."/>
-    <header className="jj-nav"><a href="#home" className="jj-brand">joel<span>&</span>jonas.</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a></nav><a className="jj-pill" href="#contact">Let's talk <ArrowUpRight size={16}/></a></header>
+    <header className="jj-nav"><a href="#home" className="jj-brand">joel<span>&</span>jonas.</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a></nav><a className="jj-pill" href="#contact">Let's talk <ArrowUpRight size={16}/></a><button className="jj-mobile-menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X size={24}/>:<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6H21 M3 12H21 M3 18H21"/></svg>}</button>{menu&&<nav className="jj-mobile-nav" aria-label="Mobile navigation">{[["About","#about"],["Our process","#mobile-process"],["Work","#work"],["Contact","#contact"]].map(([label,href])=><a key={href} href={href} onClick={()=>setMenu(false)}>{label}</a>)}</nav>}</header>
     <main id="home">
       <section className="jj-sketch" id="about">
   <div className="jj-sketch-inner">
@@ -78,10 +88,10 @@ export function VisualPortfolio() {
         <svg className="jj-doodle jj-right-arrow" viewBox="0 0 100 70" aria-hidden="true"><path d="M96 5 Q88 55 11 52 M30 39 L9 52 27 64"/></svg>
       </article>
     </div>
-    <div className="jj-sketch-bottom"><p>We create content <strong>people want to watch.</strong><br/>And strategies that help it <strong>reach the right people.</strong></p><a href="#process" className="jj-sketch-cta">See how we work <span>↓</span></a></div>
+    <div className="jj-sketch-bottom"><p>We create content <strong>people want to watch.</strong><br/>And strategies that help it <strong>reach the right people.</strong></p><a href="#process" className="jj-sketch-cta jj-desktop-cta">See how we work <span>↓</span></a><a href="#mobile-process" className="jj-mobile-hero-cta jj-pill">See how we work ↓</a></div>
   </div>
 </section>
-      <Workflow/>
+      <Workflow/><MobileWorkflow open={open}/>
       <section id="work" className="jj-wrap jj-section"><p className="jj-kicker">02 / Selected work</p><h2>Work that <em>speaks.</em></h2><div className="jj-project-head"><div><p className="jj-kicker">Podcast / Entertainment</p><h3>Honest Townhall</h3></div><p>From cinematic episode trailers to platform-native short-form storytelling.</p></div>
       <div className="jj-credits"><div><Film/><strong>Sudeep Joel</strong><span>Video editing · Motion graphics · Creative production</span></div><div><Search/><strong>Sushanth Jonas</strong><span>SEO · Content strategy for these videos</span></div></div>
       {!base && <p className="jj-note">Video previews are awaiting media configuration. <a href="https://sudeepjoelbayye.netlify.app/#work">View the original portfolio.</a></p>}
