@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npx --yes --package=@resvg/resvg-js-cli@2.6.2 resvg public/social-preview.svg public/social-preview.png && vite build",
+    "build": "npm install --no-save --package-lock=false @resvg/resvg-js@2.6.2 && node -e \"const fs=require('fs');const {Resvg}=require('@resvg/resvg-js');fs.writeFileSync('public/social-preview.png',new Resvg(fs.readFileSync('public/social-preview.svg')).render().asPng())\" && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
