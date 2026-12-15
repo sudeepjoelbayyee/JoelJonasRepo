@@ -125,3 +125,32 @@ html:has(.jj){scroll-behavior:auto!important;scroll-snap-type:none!important}bod
  .jj .jj-sketch-bottom p{font-size:16px}
  .jj .jj-enquiry input,.jj .jj-enquiry select,.jj .jj-enquiry textarea{font-size:16px}
 }
+
+/* Phone-first editorial composition, independent of desktop founder layout. */
+@media(max-width:600px){
+ .jj .jj-sketch-inner{padding:42px 7% 56px}
+ .jj .jj-sketch h1{font-size:clamp(54px,14vw,84px);margin:18px 0 48px}
+ .jj .jj-sketch-stage{display:flex;flex-direction:column;align-items:center;gap:24px;max-width:380px}
+ .jj .jj-paper{width:100%;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-radius:5px;box-shadow:0 12px 28px #0005}
+ .jj .jj-paper img{aspect-ratio:5/4;max-height:300px;object-fit:contain}
+ .jj .jj-paper h2{font-size:46px;margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+ .jj .jj-paper h2 span{font-size:11px}
+ .jj .jj-paper p{font-size:14px;line-height:1.6}
+ .jj .jj-paper .jj-founder-motion{max-width:220px;margin:20px auto 0}
+ .jj .jj-paper .jj-note-hand{font-size:24px;margin:0 0 8px}
+ .jj .jj-panel-arrow{height:28px;width:32px}
+ .jj .jj-sketch-center{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px;transform:none;padding:6px 0}
+ .jj .jj-amp{font-size:58px}
+ .jj .jj-sketch-center svg{display:none}
+ .jj .jj-sketch-bottom{margin-top:40px}
+ .jj .jj-sketch-bottom p{font-size:18px;line-height:1.5}
+ .jj .jj-section{padding-block:64px}
+ .jj .jj-section h2{font-size:clamp(38px,10vw,58px);margin-bottom:28px}
+ .jj .jj-credits{gap:12px}
+ .jj .jj-credits>div{padding:16px}
+ .jj .jj-studio .jj-process-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .jj .jj-studio .jj-process-tabs button{font-size:12px;padding:12px 8px}
+ .jj .jj-studio .jj-process-screen{height:420px}
+ .jj .jj-enquiry{gap:24px}
+ .jj .jj-enquiry form{padding:16px;gap:16px}
+}
