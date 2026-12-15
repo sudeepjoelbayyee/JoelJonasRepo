@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
-import { HomePage } from '@/pages/HomePage';
+import { VisualPortfolio } from '@/pages/VisualPortfolio';
 import { CapabilitiesPage } from '@/pages/CapabilitiesPage';
 import { WorkPage } from '@/pages/WorkPage';
 import { JgiCaseStudyPage } from '@/pages/JgiCaseStudyPage';
@@ -11,9 +11,9 @@ import { ContactPage } from '@/pages/ContactPage';
 function App() {
   return (
     <BrowserRouter>
-      <Layout>
+      <Routes><Route path="/" element={<VisualPortfolio />} /><Route path="*" element={<Layout>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          
           <Route path="/capabilities" element={<CapabilitiesPage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/work/jgi" element={<JgiCaseStudyPage />} />
@@ -21,7 +21,7 @@ function App() {
           <Route path="/how-we-work" element={<HowWeWorkPage />} />
           <Route path="/contact" element={<ContactPage />} />
         </Routes>
-      </Layout>
+      </Layout>} /></Routes>
     </BrowserRouter>
   );
 }
