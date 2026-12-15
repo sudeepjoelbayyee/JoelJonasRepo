@@ -56,7 +56,7 @@ export function VisualPortfolio() {
       <section className="jj-sketch" id="about">
   <div className="jj-sketch-inner">
     <p className="jj-sketch-index">FIELD NOTES / 001 — THE PEOPLE BEHIND THE WORK</p>
-    <h1>Meet <span>them<svg viewBox="0 0 260 25" aria-hidden="true"><path d="M4 15 Q110 -3 254 12 M22 22 Q130 9 239 19"/></svg></span>.</h1>
+    <h1>Meet <span>us<svg viewBox="0 0 260 25" aria-hidden="true"><path d="M4 15 Q110 -3 254 12 M22 22 Q130 9 239 19"/></svg></span>.</h1>
     <div className="jj-sketch-stage">
       <article className="jj-paper jj-paper-joel">
         <span className="jj-tape" aria-hidden="true"/>
