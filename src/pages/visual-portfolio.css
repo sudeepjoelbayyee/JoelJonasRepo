@@ -91,3 +91,37 @@ html:has(.jj){scroll-behavior:auto!important;scroll-snap-type:none!important}bod
 @media(max-width:760px){.jj #jgi{width:90%;padding-block:65px}.jj #jgi .jj-case{grid-template-columns:1fr;gap:32px}.jj #jgi>h2{margin-bottom:35px}.jj #jgi .jj-stat{font-size:clamp(45px,12vw,76px)}.jj #jgi>.jj-grid{gap:10px}}
 
 .jj #contact{text-align:left}.jj-enquiry{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(30px,6vw,90px);align-items:start}.jj-enquiry h3{margin-bottom:18px}.jj-enquiry form{display:grid;gap:18px;padding:clamp(18px,3vw,36px);border:1px solid #ffffff25;border-radius:18px;background:#151719}.jj-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.jj-enquiry label{display:grid;gap:8px;font-size:13px;color:#ddd}.jj-enquiry input,.jj-enquiry select,.jj-enquiry textarea{width:100%;min-width:0;border:1px solid #ffffff30;background:#0b0c0e;color:#f4f3ee;border-radius:8px;padding:12px;font:inherit}.jj-enquiry input:focus,.jj-enquiry select:focus,.jj-enquiry textarea:focus{outline:2px solid #d9fa79}.jj-enquiry small{color:#aaa}.jj-enquiry .jj-pill{justify-self:start}.jj-enquiry .jj-honey{position:absolute;left:-9999px}.jj-enquiry [role=status]{margin:0;color:#d9fa79}.jj-enquiry button:disabled{opacity:.6}@media(max-width:760px){.jj-enquiry,.jj-form-grid{grid-template-columns:1fr}}
+
+/* Responsive founder layout: one illustration per person, annotations in flow. */
+.jj-paper > .jj-founder-motion:not(.jj-create-motion):not(.jj-optimize-motion){display:none}
+@media(max-width:1050px){
+ .jj .jj-sketch-stage{align-items:start;max-width:720px}
+ .jj .jj-paper{min-width:0;height:auto;min-height:0}
+ .jj .jj-paper .jj-note-hand{position:static;inset:auto;width:auto;max-width:100%;margin:0;padding:0;border:0;transform:none;white-space:normal;text-align:center}
+ .jj .jj-paper .jj-founder-motion{position:static;inset:auto;width:100%;max-width:190px;margin:12px auto 0;transform:none}
+ .jj .jj-sketch-center{align-self:center}
+}
+@media(max-width:600px){
+ .jj .jj-nav{padding:12px 5%;gap:10px}
+ .jj .jj-brand{font-size:clamp(19px,5.5vw,25px)}
+ .jj .jj-nav nav{gap:12px;font-size:12px}
+ .jj .jj-nav .jj-pill{display:inline-flex;padding:8px 10px;font-size:11px;white-space:nowrap}
+ .jj .jj-nav .jj-pill svg{display:none}
+ .jj .jj-sketch-inner{padding:30px 6% 40px}
+ .jj .jj-sketch h1{font-size:clamp(48px,13vw,76px);margin:12px 0 34px;line-height:1}
+ .jj .jj-sketch-stage{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:6px;width:100%}
+ .jj .jj-paper{padding:8px;--tilt:0deg;transform:none;animation:jj-in .6s ease both}
+ .jj .jj-paper img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
+ .jj .jj-paper h2{font-size:32px;margin:8px 0 5px}
+ .jj .jj-paper h2 span{font-size:9px}
+ .jj .jj-paper p{font-size:11px;line-height:1.5;min-height:0;overflow-wrap:anywhere}
+ .jj .jj-paper .jj-founder-motion{width:100%;max-width:145px;margin:10px auto 0}
+ .jj .jj-paper .jj-note-hand{font-size:17px;line-height:1.1}
+ .jj .jj-panel-arrow{height:22px;width:25px}
+ .jj .jj-amp{font-size:36px}
+ .jj .jj-sketch-center svg{width:22px}
+ .jj .jj-tape{height:18px;top:-9px}
+ .jj .jj-sketch-bottom{margin-top:30px}
+ .jj .jj-sketch-bottom p{font-size:16px}
+ .jj .jj-enquiry input,.jj .jj-enquiry select,.jj .jj-enquiry textarea{font-size:16px}
+}
