@@ -55,7 +55,7 @@ export function VisualPortfolio() {
         <h2>Joel<span>01 / CREATIVE</span></h2>
         <p>Video editing · Motion graphics<br/>Cinematic storytelling</p>
         <FounderMotion/><svg className="jj-founder-motion jj-create-motion" viewBox="0 0 142 110" role="img" aria-label="Joel: animated video editing timeline"><rect x="1" y="1" width="140" height="108" rx="9" fill="#191c20" stroke="#454b46"/><text x="12" y="19" fontSize="10" fill="#d9fa79" fontWeight="bold">JOEL / CREATE</text><rect x="12" y="29" width="118" height="34" rx="3" fill="#30353a"/><path d="M64 36 V56 L80 46Z" fill="#d9fa79"/><g fill="#7985ae"><rect x="12" y="70" width="35" height="8" rx="2"/><rect x="50" y="70" width="48" height="8" rx="2"/><rect x="101" y="70" width="29" height="8" rx="2"/></g><g fill="#a58abd"><rect x="12" y="82" width="66" height="8" rx="2"/><rect x="81" y="82" width="49" height="8" rx="2"/></g><path d="M12 95 H130" stroke="#d9fa79" strokeDasharray="2 3"/><path className="jj-sig-playhead" d="M17 66 V100" stroke="white"/></svg>
-        <span className="jj-note-hand jj-left-note">makes it<br/>worth watching!</span>
+        <svg className="jj-panel-arrow jj-panel-arrow-left" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 23 Q19 2 40 13 M30 5 L40 13 29 20"/></svg><span className="jj-note-hand jj-left-note">makes it<br/>worth watching!</span>
         <svg className="jj-doodle jj-left-arrow" viewBox="0 0 100 70" aria-hidden="true"><path d="M4 5 Q12 55 89 52 M70 39 L91 52 73 64"/></svg>
       </article>
       <div className="jj-sketch-center"><span className="jj-amp">&amp;</span><span>two brothers.<br/>one big idea.</span><svg className="jj-doodle" viewBox="0 0 120 35" aria-hidden="true"><path d="M3 15 Q30 30 58 13 T117 12 M12 26 Q58 35 108 22"/></svg></div>
@@ -65,7 +65,7 @@ export function VisualPortfolio() {
         <h2>Jonas<span>02 / STRATEGY</span></h2>
         <p>SEO · Content strategy<br/>Audience growth</p>
         <FounderMotion optimize/><svg className="jj-founder-motion jj-optimize-motion" viewBox="0 0 142 110" role="img" aria-label="Jonas: illustrative optimization graph"><rect x="1" y="1" width="140" height="108" rx="9" fill="#191c20" stroke="#454b46"/><text x="12" y="19" fontSize="10" fill="#d9fa79" fontWeight="bold">JONAS / OPTIMIZE</text><path d="M14 45 H130 M14 65 H130 M14 85 H130" stroke="#ffffff15"/><path className="jj-sig-chart" d="M14 90 L33 78 50 82 71 61 89 67 110 40 130 29" stroke="#d9fa79" fill="none" strokeWidth="2.5"/><text x="14" y="102" fontSize="6" fill="#a4aaa2">STRATEGY / ILLUSTRATIVE</text></svg>
-        <span className="jj-note-hand jj-right-note">gets it<br/>discovered!</span>
+        <svg className="jj-panel-arrow jj-panel-arrow-right" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 23 Q19 2 40 13 M30 5 L40 13 29 20"/></svg><span className="jj-note-hand jj-right-note">gets it<br/>discovered!</span>
         <svg className="jj-doodle jj-right-arrow" viewBox="0 0 100 70" aria-hidden="true"><path d="M96 5 Q88 55 11 52 M30 39 L9 52 27 64"/></svg>
       </article>
     </div>
