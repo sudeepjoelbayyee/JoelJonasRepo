@@ -233,3 +233,30 @@ html:has(.jj){scroll-behavior:auto!important;scroll-snap-type:none!important}bod
  .jj .jj-enquiry button{width:100%;justify-content:center}
  .jj .jj-footer{padding:20px 0;gap:10px}
 }
+
+@media(max-width:760px){
+ .jj .jj-mobile-visual{height:auto;min-height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+ .jj .jj-mobile-visual>svg{display:block;position:static;width:100%;height:150px;max-width:240px;max-height:150px;flex:none;margin:0;transform:none;filter:none;overflow:hidden}
+ .jj .jj-mobile-stage h3{position:relative;margin-top:16px}
+ .jj-mobile-editor{width:100%;min-width:0;background:#101215;border:1px solid #41464c;border-radius:7px;overflow:hidden;color:#bfc3c7;font-family:Inter,sans-serif}
+ .jj-me-top{display:flex;align-items:center;gap:8px;padding:7px;background:#292c31;font-size:7px;white-space:nowrap}
+ .jj-me-top>span{color:#d9fa79;font-size:7px}
+ .jj-me-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.3fr) minmax(0,1fr);gap:3px;padding:4px}
+ .jj-me-workspace aside{background:#202328;padding:3px;min-width:0;overflow:hidden;font-size:6px}
+ .jj-me-workspace aside small{display:block;font-size:6px;margin-bottom:4px;color:#aaa}
+ .jj-me-workspace aside img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:3px}
+ .jj-me-workspace aside div{margin-bottom:6px}
+ .jj-me-workspace aside i{display:block;height:2px;background:#7985ae;margin-top:3px;width:80%}
+ .jj .jj-me-workspace .jj-mobile-preview{height:auto;aspect-ratio:16/9;align-self:center;border-radius:2px}
+ .jj-me-timeline{position:relative;padding:4px;background:#202328;overflow:hidden}
+ .jj-me-ruler{font-size:7px;white-space:nowrap;overflow:hidden;margin-left:20px;margin-bottom:4px}
+ .jj-me-track{display:flex;gap:2px;height:15px;margin-bottom:3px;align-items:stretch}
+ .jj-me-track small{width:17px;flex:none;font-size:7px;align-self:center}
+ .jj-me-track span{min-width:0;background:#8072a9;border-radius:2px;font-size:7px;overflow:hidden;text-align:center;color:#e2e0ee}
+ .jj-me-track.track-1 span{background:#526f9a}
+ .jj-me-track.track-2 span{background:#426e5b;color:#c0e8c9}
+ .jj-me-track img{height:100%;width:100%;object-fit:cover;display:block}
+ .jj-me-timeline b{position:absolute;top:12px;bottom:0;left:12%;width:1px;background:#fff;animation:jj-mobile-playhead 5s linear infinite}
+ @keyframes jj-mobile-playhead{from{left:12%}to{left:96%}}
+ @media(prefers-reduced-motion:reduce){.jj-me-timeline b{animation:none}}
+}
