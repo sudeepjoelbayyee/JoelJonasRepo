@@ -23,14 +23,6 @@ function Tile({item, open}: {item: Project; open: (p: Project)=>void}) {
   </button>;
 }
 function FounderMotion({optimize=false}:{optimize?:boolean}){return <svg className="jj-founder-motion" viewBox="0 0 142 110" role="img" aria-label={optimize?'Jonas: animated strategy growth illustration':'Joel: animated video editing timeline'}><rect x="1" y="1" width="140" height="108" rx="9" fill="#191c20" stroke="#454b46"/><text x="12" y="19" fontSize="10" fill="#d9fa79" fontWeight="bold">{optimize?'JONAS / OPTIMIZE':'JOEL / CREATE'}</text>{optimize?<><path d="M14 45 H130 M14 65 H130 M14 85 H130" stroke="#ffffff15"/><path className="jj-sig-chart" d="M14 90 L33 78 50 82 71 61 89 67 110 40 130 29" stroke="#d9fa79" fill="none" strokeWidth="2.5"/></>:<><rect x="12" y="29" width="118" height="34" rx="3" fill="#30353a"/><path d="M64 36 L64 56 L80 46Z" fill="#d9fa79"/><g fill="#7985ae"><rect x="12" y="70" width="35" height="8" rx="2"/><rect x="50" y="70" width="48" height="8" rx="2"/><rect x="101" y="70" width="29" height="8" rx="2"/></g><g fill="#a58abd"><rect x="12" y="82" width="66" height="8" rx="2"/><rect x="81" y="82" width="49" height="8" rx="2"/></g><path d="M12 95 H130" stroke="#d9fa79" strokeDasharray="2 3"/><path className="jj-sig-playhead" d="M17 66 V100" stroke="white"/></>}</svg>}
-function SignatureAnimation(){return <section className="jj-signature jj-wrap" aria-label="Creative production and content strategy combine into content that works"><p className="jj-kicker">THE JOEL &amp; JONAS FORMULA</p><svg viewBox="0 0 340 235" role="img" aria-labelledby="jj-signature-title" style={{width:'100%',maxWidth:850,display:'block',margin:'auto',fontFamily:'Inter, sans-serif'}}><title id="jj-signature-title">Joel creates, Jonas optimizes, together they create content that works.</title>
-<rect x="8" y="15" width="142" height="110" rx="9" fill="#191c20" stroke="#454b46"/><rect x="190" y="15" width="142" height="110" rx="9" fill="#191c20" stroke="#454b46"/>
-<text x="20" y="34" fontSize="10" fill="#d9fa79" fontWeight="bold">JOEL / CREATE</text><text x="202" y="34" fontSize="10" fill="#d9fa79" fontWeight="bold">JONAS / OPTIMIZE</text>
-<rect x="20" y="44" width="118" height="34" rx="3" fill="#30353a"/><path d="M72 51 L72 71 L88 61Z" fill="#d9fa79"/>
-<g fill="#7985ae"><rect x="20" y="85" width="35" height="8" rx="2"/><rect x="58" y="85" width="48" height="8" rx="2"/><rect x="109" y="85" width="29" height="8" rx="2"/></g><g fill="#a58abd"><rect x="20" y="97" width="66" height="8" rx="2"/><rect x="89" y="97" width="49" height="8" rx="2"/></g><path d="M20 110 H138" stroke="#d9fa79" strokeDasharray="2 3"/><path className="jj-sig-playhead" d="M25 81 V115" stroke="white"/>
-<path d="M204 60 H320 M204 80 H320 M204 100 H320" stroke="#ffffff15"/><path className="jj-sig-chart" d="M204 105 L223 93 240 97 261 76 279 82 300 55 320 44" stroke="#d9fa79" fill="none" strokeWidth="2.5"/>
-<path d="M79 125 V145 Q79 165 100 165 H170 M261 125 V145 Q261 165 240 165 H170" fill="none" stroke="#d9fa7960" strokeWidth="1.5"/><circle className="jj-sig-dot jj-sig-left" r="3.5" fill="#d9fa79"/><circle className="jj-sig-dot jj-sig-right" r="3.5" fill="#d9fa79"/>
-<rect className="jj-sig-result" x="85" y="178" width="170" height="43" rx="8" fill="#d9fa79"/><text x="170" y="195" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#313a22">THE RESULT</text><text x="170" y="211" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#11170a">CONTENT THAT WORKS.</text><path d="M170 165 V178" stroke="#d9fa79" strokeWidth="2"/></svg><p style={{textAlign:'center',fontSize:11,color:'#a4aaa2'}}>Creative workflow illustration · not actual analytics</p></section>}
 function Workflow() {
  const ref=useRef<HTMLElement>(null);
  const [step,setStep]=useState(0);
@@ -62,7 +54,7 @@ export function VisualPortfolio() {
         <img src="https://images.pexels.com/photos/40056494/pexels-photo-40056494.jpeg" alt="Sudeep Joel" fetchPriority="high"/>
         <h2>Joel<span>01 / CREATIVE</span></h2>
         <p>Video editing · Motion graphics<br/>Cinematic storytelling</p>
-        <FounderMotion/><svg className="jj-doodle jj-film-doodle" viewBox="0 0 160 130" aria-hidden="true"><path d="M14 35 L125 38 128 105 12 102 Z M13 34 L24 12 139 26 126 40 M42 15 L32 36 M75 19 L64 38 M108 23 L96 39 M60 53 L60 87 90 70 Z M140 51 l13 -12 M143 64 l15 0 M135 76 l15 9"/></svg>
+        <FounderMotion/><svg className="jj-founder-motion jj-create-motion" viewBox="0 0 142 110" role="img" aria-label="Joel: animated video editing timeline"><rect x="1" y="1" width="140" height="108" rx="9" fill="#191c20" stroke="#454b46"/><text x="12" y="19" fontSize="10" fill="#d9fa79" fontWeight="bold">JOEL / CREATE</text><rect x="12" y="29" width="118" height="34" rx="3" fill="#30353a"/><path d="M64 36 V56 L80 46Z" fill="#d9fa79"/><g fill="#7985ae"><rect x="12" y="70" width="35" height="8" rx="2"/><rect x="50" y="70" width="48" height="8" rx="2"/><rect x="101" y="70" width="29" height="8" rx="2"/></g><g fill="#a58abd"><rect x="12" y="82" width="66" height="8" rx="2"/><rect x="81" y="82" width="49" height="8" rx="2"/></g><path d="M12 95 H130" stroke="#d9fa79" strokeDasharray="2 3"/><path className="jj-sig-playhead" d="M17 66 V100" stroke="white"/></svg>
         <span className="jj-note-hand jj-left-note">makes it<br/>worth watching!</span>
         <svg className="jj-doodle jj-left-arrow" viewBox="0 0 100 70" aria-hidden="true"><path d="M4 5 Q12 55 89 52 M70 39 L91 52 73 64"/></svg>
       </article>
@@ -72,7 +64,7 @@ export function VisualPortfolio() {
         <img src="https://images.pexels.com/photos/40057108/pexels-photo-40057108.png" alt="Sushanth Jonas" fetchPriority="high"/>
         <h2>Jonas<span>02 / STRATEGY</span></h2>
         <p>SEO · Content strategy<br/>Audience growth</p>
-        <FounderMotion optimize/><svg className="jj-doodle jj-growth-doodle" viewBox="0 0 160 130" aria-hidden="true"><path d="M14 12 L12 111 149 113 M26 94 L58 67 83 79 137 23 M109 24 L138 21 138 49 M30 110 L30 88 M58 110 L58 80 M86 110 L86 91 M115 110 L115 65"/><circle cx="44" cy="28" r="17"/><path d="M56 41 L72 56"/></svg>
+        <FounderMotion optimize/><svg className="jj-founder-motion jj-optimize-motion" viewBox="0 0 142 110" role="img" aria-label="Jonas: illustrative optimization graph"><rect x="1" y="1" width="140" height="108" rx="9" fill="#191c20" stroke="#454b46"/><text x="12" y="19" fontSize="10" fill="#d9fa79" fontWeight="bold">JONAS / OPTIMIZE</text><path d="M14 45 H130 M14 65 H130 M14 85 H130" stroke="#ffffff15"/><path className="jj-sig-chart" d="M14 90 L33 78 50 82 71 61 89 67 110 40 130 29" stroke="#d9fa79" fill="none" strokeWidth="2.5"/><text x="14" y="102" fontSize="6" fill="#a4aaa2">STRATEGY / ILLUSTRATIVE</text></svg>
         <span className="jj-note-hand jj-right-note">gets it<br/>discovered!</span>
         <svg className="jj-doodle jj-right-arrow" viewBox="0 0 100 70" aria-hidden="true"><path d="M96 5 Q88 55 11 52 M30 39 L9 52 27 64"/></svg>
       </article>
@@ -80,7 +72,6 @@ export function VisualPortfolio() {
     <div className="jj-sketch-bottom"><p>We create content <strong>people want to watch.</strong><br/>And strategies that help it <strong>reach the right people.</strong></p><a href="#process" className="jj-sketch-cta">See how we work <span>↓</span></a></div>
   </div>
 </section>
-      <SignatureAnimation/>
       <Workflow/>
       <section id="work" className="jj-wrap jj-section"><p className="jj-kicker">02 / Selected work</p><h2>Work that <em>speaks.</em></h2><div className="jj-project-head"><div><p className="jj-kicker">Podcast / Entertainment</p><h3>Honest Townhall</h3></div><p>From cinematic episode trailers to platform-native short-form storytelling.</p></div>
       <div className="jj-credits"><div><Film/><strong>Sudeep Joel</strong><span>Video editing · Motion graphics · Creative production</span></div><div><Search/><strong>Sushanth Jonas</strong><span>SEO · Content strategy for these videos</span></div></div>
