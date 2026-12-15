@@ -4,7 +4,7 @@ import { Seo } from '@/components/Seo';
 import { capabilities } from '@/data/content';
 import './visual-portfolio.css';
 
-const base = (import.meta.env.VITE_R2_PUBLIC_URL || '').replace(/\/$/, '');
+const base = (import.meta.env.VITE_R2_PUBLIC_URL || 'https://pub-0c6c69f9cc5a4bdfb347231ca16025b7.r2.dev').replace(/\/$/, '');
 const groups = [
   { title: 'Cinematic trailers', prefix: 'ht-trailer', vertical: false },
   { title: 'Shorts & reels', prefix: 'ht-reel', vertical: true },
